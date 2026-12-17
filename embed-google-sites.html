@@ -1,0 +1,4666 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Peta arsitektur sistem, alur data lintas unit, dan flowchart perjalanan pasien SIMKLINIK interaktif lengkap dengan spesifikasi API dan database." />
+  <title>SIMKLINIK Advance: Peta Alur &amp; Flowchart Interaktif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+/* Hallmark 2.0.0 · genre: modern-minimal · theme: custom-clinical · shape: workbench · signature: swimlane-simulator · 2026-12-18 */
+/* Craft Floor · Operate/Read Mode · Bespoke Clinical Tokens */
+:root {
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Surfaces */
+  --bg-canvas: #f2f6fb;
+  --bg-canvas-stage: #f8fbff;
+  --bg-canvas-dot: #c7d5e6;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f6f9fd;
+  --bg-surface-subtle: #ebf2fa;
+  --bg-code: #0d192c;
+  --bg-backdrop: rgba(13, 25, 44, 0.45);
+  --bg-hud: rgba(255, 255, 255, 0.96);
+
+  /* Ink & Text (WCAG AA >= 4.5:1) */
+  --ink-primary: #0d192c;
+  --ink-secondary: #314259;
+  --ink-muted: #50637c;
+  --ink-on-accent: #ffffff;
+  --ink-code: #e4ebf5;
+  --ink-code-muted: #98abc4;
+
+  /* Borders */
+  --border-subtle: #d8e2ef;
+  --border-strong: #b6c8df;
+  --border-focus: #1a48c4;
+
+  /* Brand & Domain Accents */
+  --accent-primary: #1a48c4;
+  --accent-primary-hover: #15399c;
+  --accent-primary-soft: #eef4ff;
+  --accent-primary-border: #bdd2fa;
+  --accent-primary-halo: rgba(26, 72, 196, 0.14);
+  --accent-primary-ring: rgba(26, 72, 196, 0.28);
+
+  --accent-clinical: #0c6e67;
+  --accent-clinical-hover: #095852;
+  --accent-clinical-soft: #edf9f7;
+  --accent-clinical-border: #99e2db;
+
+  --accent-pharmacy: #056d4e;
+  --accent-pharmacy-hover: #04573e;
+  --accent-pharmacy-soft: #ecfaf4;
+  --accent-pharmacy-border: #a3e4ca;
+
+  --accent-billing: #a84c0a;
+  --accent-billing-soft: #fff9eb;
+  --accent-billing-border: #f8da8b;
+  --accent-billing-ring: rgba(168, 76, 10, 0.24);
+
+  --accent-pendaftaran: #0369a1;
+  --accent-danger: #b9153a;
+  --accent-danger-soft: #fff1f4;
+  --accent-danger-border: #fbc9d4;
+
+  /* Flowchart & Connectors */
+  --line-tree: #90b4df;
+  --scroll-thumb: #c2d1e4;
+  --scroll-thumb-hover: #90a7c4;
+  --root-border-hover: #102a73;
+  --root-desc-ink: #dbeafe;
+  --root-tag-bg: rgba(255, 255, 255, 0.2);
+  --root-footer-border: rgba(255, 255, 255, 0.24);
+  --root-footer-ink: #eff6ff;
+  --dark-panel-card: #1a2940;
+  --dark-panel-border: #304461;
+  --dark-panel-sub: #cbd7e8;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(13, 25, 44, 0.05), 0 1px 1px rgba(13, 25, 44, 0.03);
+  --shadow-md: 0 6px 18px -4px rgba(13, 25, 44, 0.08), 0 2px 6px -1px rgba(13, 25, 44, 0.04);
+  --shadow-lg: 0 20px 44px -12px rgba(13, 25, 44, 0.16), 0 8px 18px -6px rgba(13, 25, 44, 0.08);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 9999px;
+
+  /* Focus Ring */
+  --focus-ring: 0 0 0 3px rgba(26, 72, 196, 0.28);
+}
+
+</style>
+  <style>
+/* Hallmark 2.0.0 · custom-clinical · modern-minimal · 2026-12-18 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--accent-primary-soft);
+  color: var(--accent-primary-hover);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Custom Thin Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
+
+/* Top Application Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-primary);
+  color: var(--ink-on-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.brand-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.version-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-primary-border);
+}
+
+/* Header Controls */
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.segmented-control {
+  display: inline-flex;
+  padding: 4px;
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  gap: 4px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.seg-btn:hover {
+  color: var(--ink-primary);
+}
+
+.seg-btn.is-active {
+  background-color: var(--bg-surface);
+  color: var(--accent-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.seg-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 248px;
+  padding: 8px 56px 8px 32px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--ink-primary);
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.search-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.search-input:focus {
+  outline: none;
+  background-color: var(--bg-surface);
+  border-color: var(--border-focus);
+  box-shadow: var(--focus-ring);
+}
+
+.search-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.search-kbd {
+  position: absolute;
+  right: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  pointer-events: none;
+}
+
+.search-clear {
+  position: absolute;
+  right: 8px;
+  border: none;
+  background: var(--bg-surface-subtle);
+  color: var(--ink-secondary);
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-clear.is-visible {
+  display: inline-flex;
+}
+
+/* Search Dropdown */
+.search-results-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(390px, 90vw);
+  max-height: 360px;
+  overflow-y: auto;
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-lg);
+  padding: 8px;
+  z-index: 60;
+  display: none;
+}
+
+.search-results-pop.is-open {
+  display: block;
+}
+
+.search-result-item {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: background-color 120ms ease;
+}
+
+.search-result-item:hover {
+  background-color: var(--accent-primary-soft);
+}
+
+.search-result-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.search-result-meta {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+/* Buttons */
+.btn {
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--bg-surface-muted);
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--ink-on-accent);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+  color: var(--ink-on-accent);
+}
+
+.btn-clinical {
+  background-color: var(--accent-clinical);
+  border-color: var(--accent-clinical);
+  color: var(--ink-on-accent);
+}
+
+.btn-clinical:hover:not(:disabled) {
+  background-color: var(--accent-clinical-hover);
+  border-color: var(--accent-clinical-hover);
+  color: var(--ink-on-accent);
+}
+
+.btn-icon-sq {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  justify-content: center;
+}
+
+/* Role Lens & Toolbar Strip */
+.toolbar-strip {
+  max-width: 1600px;
+  margin: 12px auto 0;
+  padding: 0 20px;
+}
+
+.toolbar-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.role-lens-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-right: 4px;
+}
+
+.role-pill {
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-muted);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.role-pill:hover {
+  border-color: var(--accent-primary-border);
+  color: var(--accent-primary);
+}
+
+.role-pill.is-active {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--ink-on-accent);
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.toggle-chip.is-active {
+  background-color: var(--accent-primary-soft);
+  border-color: var(--accent-primary-border);
+  color: var(--accent-primary);
+}
+
+.zoom-group {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--bg-surface-subtle);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+  gap: 4px;
+}
+
+.zoom-btn {
+  border: none;
+  background: transparent;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zoom-btn:hover:not(:disabled) {
+  background-color: var(--bg-surface);
+  color: var(--accent-primary);
+}
+
+.zoom-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.zoom-readout {
+  border: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  padding: 0 8px;
+  cursor: pointer;
+}
+
+/* Main Workspace Canvas */
+.workspace-wrap {
+  max-width: 1600px;
+  margin: 12px auto 24px;
+  padding: 0 20px;
+}
+
+.canvas-viewport {
+  position: relative;
+  height: calc(100dvh - 184px);
+  min-height: 540px;
+  background-color: var(--bg-canvas-stage);
+  background-image: radial-gradient(var(--bg-canvas-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+}
+
+.canvas-viewport.is-panning {
+  cursor: grabbing;
+}
+
+.canvas-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  padding: 28px 56px 128px;
+  will-change: transform;
+}
+
+/* SVG Data Flow Overlay */
+.data-flow-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+}
+
+.flow-path {
+  fill: none;
+  stroke: var(--accent-primary);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  opacity: 0.42;
+  transition: opacity 180ms ease, stroke-width 180ms ease;
+}
+
+.flow-path.is-active {
+  opacity: 0.95;
+  stroke-width: 2.75;
+  animation: dashMarch 1.1s linear infinite;
+}
+
+.flow-path.is-dimmed {
+  opacity: 0.08;
+}
+
+.flow-path-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--accent-primary-hover);
+  paint-order: stroke;
+  stroke: var(--bg-surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.flow-path-label.is-visible {
+  opacity: 1;
+}
+
+@keyframes dashMarch {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+/* Tree Hierarchy Layout */
+.tree-root-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+.tree-branches {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+  padding-top: 36px;
+  margin-top: 0;
+}
+
+.tree-branches::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 36px;
+  border-left: 2px solid var(--line-tree);
+  pointer-events: none;
+}
+
+.branch-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 262px;
+  flex-shrink: 0;
+  padding-top: 32px;
+}
+
+.branch-col::before,
+.branch-col::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: calc(50% + 10px);
+  height: 32px;
+  border-top: 2px solid var(--line-tree);
+  pointer-events: none;
+}
+
+.branch-col::before {
+  right: 50%;
+}
+
+.branch-col::after {
+  left: 50%;
+  border-left: 2px solid var(--line-tree);
+}
+
+.branch-col:first-child::before,
+.branch-col:last-child::after {
+  border-top: none;
+}
+
+.branch-col:first-child::after {
+  border-radius: 10px 0 0 0;
+}
+
+.branch-col:last-child::before {
+  border-right: 2px solid var(--line-tree);
+  border-radius: 0 10px 0 0;
+}
+
+.branch-sublist {
+  position: relative;
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 0 0 0 20px;
+  list-style: none;
+}
+
+.branch-sublist::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  bottom: 22px;
+  left: 6px;
+  border-left: 2px solid var(--line-tree);
+}
+
+.branch-sublist > li {
+  position: relative;
+  padding-top: 8px;
+}
+
+.branch-sublist > li::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: -14px;
+  width: 14px;
+  border-top: 2px solid var(--line-tree);
+}
+
+.nested-sublist {
+  position: relative;
+  width: 100%;
+  margin: 8px 0 0;
+  padding: 0 0 0 16px;
+  list-style: none;
+}
+
+.nested-sublist::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  bottom: 20px;
+  left: 4px;
+  border-left: 2px solid var(--line-tree);
+}
+
+.nested-sublist > li {
+  position: relative;
+  padding-top: 8px;
+}
+
+.nested-sublist > li::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: -12px;
+  width: 12px;
+  border-top: 2px solid var(--line-tree);
+}
+
+.is-collapsed {
+  display: none !important;
+}
+
+/* Tree Node Cards */
+.node-card {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease, opacity 160ms ease;
+}
+
+.node-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent-primary);
+}
+
+.node-card.is-selected {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-primary-halo), var(--shadow-md);
+}
+
+.node-card.is-dimmed {
+  opacity: 0.25;
+}
+
+.node-card.is-highlighted {
+  border-color: var(--accent-billing);
+  box-shadow: 0 0 0 3px var(--accent-billing-ring), var(--shadow-md);
+}
+
+.node-card--root {
+  width: 310px;
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary-hover);
+  color: var(--ink-on-accent);
+  padding: 16px;
+}
+
+.node-card--root:hover {
+  border-color: var(--root-border-hover);
+}
+
+.node-card--root .node-title {
+  color: var(--ink-on-accent);
+  font-size: 0.95rem;
+}
+
+.node-card--root .node-desc {
+  color: var(--root-desc-ink);
+}
+
+.node-card--branch {
+  background-color: var(--bg-surface-muted);
+  border-width: 1.5px;
+}
+
+.node-card[data-domain="master"] { border-top: 3px solid var(--accent-primary); }
+.node-card[data-domain="pendaftaran"] { border-top: 3px solid var(--accent-pendaftaran); }
+.node-card[data-domain="klinis"] { border-top: 3px solid var(--accent-clinical); }
+.node-card[data-domain="penunjang"] { border-top: 3px solid var(--accent-pharmacy); }
+.node-card[data-domain="kasir"] { border-top: 3px solid var(--accent-billing); }
+.node-card[data-domain="laporan"] { border-top: 3px solid var(--ink-secondary); }
+
+.node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.node-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-subtle);
+  color: var(--ink-secondary);
+}
+
+.node-card--root .node-tag {
+  background-color: var(--root-tag-bg);
+  color: var(--ink-on-accent);
+}
+
+.node-role-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-pharmacy-soft);
+  color: var(--accent-pharmacy);
+  border: 1px solid var(--accent-pharmacy-border);
+}
+
+.node-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.25;
+}
+
+.node-desc {
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
+.node-footer {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.node-card--root .node-footer {
+  border-top-color: var(--root-footer-border);
+  color: var(--root-footer-ink);
+}
+
+.branch-toggle-btn {
+  margin-top: -12px;
+  position: relative;
+  z-index: 15;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--line-tree);
+  background-color: var(--bg-surface);
+  color: var(--accent-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.branch-toggle-btn:hover {
+  background-color: var(--accent-primary);
+  color: var(--ink-on-accent);
+}
+
+/* Mode 2: Swimlane End-to-End Flowchart */
+.flowchart-wrap {
+  min-width: 1320px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.flowchart-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sim-banner {
+  background-color: var(--accent-primary-soft);
+  border: 1px solid var(--accent-primary-border);
+  border-radius: var(--radius-lg);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sim-banner.is-active {
+  display: flex;
+}
+
+.swimlane-board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.swimlane-row {
+  display: grid;
+  grid-template-columns: 165px repeat(9, minmax(126px, 1fr));
+  align-items: center;
+  gap: 20px;
+  min-height: 92px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-muted);
+  border-bottom: 1px solid var(--border-subtle);
+  position: relative;
+}
+
+.swimlane-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  padding-right: 8px;
+  border-right: 2px solid var(--border-strong);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.swimlane-label span {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.fc-cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 4;
+}
+
+.fc-node {
+  width: 100%;
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border-radius: var(--radius-md);
+  padding: 8px;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  box-shadow: var(--shadow-sm);
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease, opacity 150ms ease;
+}
+
+.fc-node:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.fc-node--terminal {
+  border-radius: var(--radius-pill);
+  text-align: center;
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary-hover);
+  color: var(--ink-on-accent);
+  font-weight: 700;
+  font-size: 0.76rem;
+  padding: 8px 12px;
+}
+
+.fc-node--terminal.is-end {
+  background-color: var(--accent-pharmacy);
+  border-color: var(--accent-pharmacy-hover);
+}
+
+.fc-node--decision {
+  background-color: var(--accent-billing-soft);
+  border-color: var(--accent-billing);
+  border-style: dashed;
+  text-align: center;
+}
+
+.fc-node.is-sim-current {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 4px var(--accent-primary-ring), var(--shadow-md);
+  transform: scale(1.03);
+}
+
+.fc-node.is-sim-visited {
+  border-color: var(--accent-pharmacy);
+  background-color: var(--accent-pharmacy-soft);
+  color: var(--accent-pharmacy-hover);
+}
+
+.fc-node--terminal.is-sim-visited .fc-sub {
+  color: var(--accent-pharmacy);
+}
+
+.fc-node.is-sim-muted {
+  opacity: 0.35;
+}
+
+.fc-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.fc-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 4px;
+}
+
+.fc-sub {
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+  margin-top: 4px;
+  line-height: 1.25;
+}
+
+.fc-node--terminal .fc-sub {
+  color: var(--root-desc-ink);
+}
+
+.fc-svg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+/* Minimap & Floating Canvas Hints */
+.canvas-hud-bottom {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.hud-legend {
+  pointer-events: auto;
+  background-color: var(--bg-hud);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.legend-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch-bar {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.minimap-box {
+  pointer-events: auto;
+  width: 168px;
+  height: 104px;
+  background-color: var(--bg-hud);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.minimap-viewport-rect {
+  position: absolute;
+  border: 1.5px solid var(--accent-primary);
+  background-color: var(--accent-primary-halo);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.minimap-dots {
+  width: 100%;
+  height: 100%;
+}
+
+/* Mobile Compact Outline View */
+.outline-view {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.outline-group {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.outline-group-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.outline-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+
+/* Slide-Over Inspector Drawer */
+.inspector-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-backdrop);
+  z-index: 70;
+  display: none;
+  justify-content: flex-end;
+}
+
+.inspector-backdrop.is-open {
+  display: flex;
+}
+
+.inspector-drawer {
+  width: 100%;
+  max-width: 1140px;
+  height: 100dvh;
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  animation: slideInDrawer 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideInDrawer {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.drawer-header {
+  padding: 16px 20px;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.drawer-breadcrumb {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.drawer-title {
+  margin: 4px 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+.drawer-tabs-bar {
+  padding: 8px 20px;
+  background-color: var(--bg-surface-muted);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tab-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab-btn {
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--accent-primary-border);
+  color: var(--accent-primary);
+}
+
+.tab-btn.is-active {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--ink-on-accent);
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 20px 28px;
+  background-color: var(--bg-canvas);
+}
+
+.drawer-footer {
+  padding: 12px 20px;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Inspector Content Layouts */
+.summary-banner {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  margin-bottom: 16px;
+  max-width: 85ch;
+}
+
+.visual-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.clinical-frame {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.clinical-frame-bar {
+  background-color: var(--bg-surface-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+}
+
+.route-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.clinical-frame-body {
+  position: relative;
+  padding: 20px;
+  min-height: 290px;
+  background-color: var(--bg-surface);
+}
+
+/* Hotspot Pins */
+.hotspot-pin {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--ink-on-accent);
+  background-color: var(--accent-primary);
+  color: var(--ink-on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 15;
+  box-shadow: var(--shadow-md);
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.hotspot-pin.is-active {
+  background-color: var(--accent-billing);
+  transform: scale(1.16);
+}
+
+.hotspot-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hotspot-detail-box {
+  background-color: var(--accent-primary-soft);
+  border: 1px solid var(--accent-primary-border);
+  border-radius: var(--radius-lg);
+  padding: 12px 16px;
+}
+
+.hotspot-list {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hotspot-item-btn {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-muted);
+  color: var(--ink-secondary);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hotspot-item-btn.is-active {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--ink-on-accent);
+}
+
+/* Spec Grids & Code Blocks */
+.spec-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.spec-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.spec-card h3 {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.spec-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.step-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.step-resp {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-pharmacy-soft);
+  border: 1px solid var(--accent-pharmacy-border);
+  font-size: 0.77rem;
+  color: var(--accent-pharmacy-hover);
+}
+
+.code-block {
+  margin: 8px 0 0;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-code);
+  color: var(--ink-code);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+.state-flow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.state-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+}
+
+/* Mockup Inner UI Utilities */
+.mk-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mk-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mk-box {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  background-color: var(--bg-surface-muted);
+}
+
+.mk-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.mk-input {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 0.77rem;
+  padding: 4px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.mk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.74rem;
+}
+
+.mk-table th,
+.mk-table td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.mk-table th {
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background-color: var(--bg-surface-muted);
+}
+
+.mk-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .visual-split,
+  .spec-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .segmented-control {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .seg-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .canvas-viewport {
+    height: 62dvh;
+    min-height: 400px;
+  }
+  .search-input {
+    width: 180px;
+  }
+  .minimap-box {
+    display: none;
+  }
+  body.mobile-outline-active .canvas-viewport {
+    display: none;
+  }
+  body.mobile-outline-active .outline-view {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+</style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">Arsitektur &amp; Flowchart SIMKLINIK</h1>
+            <span class="version-pill">Level Advance · 31 Modul</span>
+          </div>
+          <p class="brand-subtitle">Peta modul, alur data lintas unit, flowchart perjalanan pasien, dan spesifikasi API/DB</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="segmented-control" role="tablist" aria-label="Mode tampilan">
+          <button type="button" class="seg-btn is-active" data-view-mode="tree" role="tab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
+            </svg>
+            Peta Modul &amp; Alur Data
+          </button>
+          <button type="button" class="seg-btn" data-view-mode="flowchart" role="tab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h6v4H4V6zm10 8h6v4h-6v-4zM10 8h4v8h2" />
+            </svg>
+            Flowchart Pasien (Swimlane)
+          </button>
+        </div>
+
+        <div class="search-box">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Cari modul, ICD-10, API, role..." aria-label="Cari modul atau spesifikasi" />
+          <span id="searchKbd" class="search-kbd">Ctrl+K</span>
+          <button id="searchClear" class="search-clear" type="button" aria-label="Hapus pencarian">&times;</button>
+          <div id="searchResultsPop" class="search-results-pop" role="listbox" aria-label="Hasil pencarian"></div>
+        </div>
+
+        <button id="btnExportSpec" type="button" class="btn" title="Unduh spesifikasi lengkap Markdown">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 12l-4-4m4 4l4-4M4 20h16" />
+          </svg>
+          Export Spec (.md)
+        </button>
+
+        <button id="btnStartTour" type="button" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5v14l11-7z" />
+          </svg>
+          Mulai Tur Alur
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar-strip">
+    <div class="toolbar-card">
+      <div id="roleLensBar" class="role-lens-group" aria-label="Filter berdasarkan role"></div>
+
+      <div class="toolbar-actions">
+        <button id="btnToggleFlows" type="button" class="toggle-chip is-active" title="Tampilkan garis alur data lintas modul">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 17l6-6 4 4 6-8" />
+          </svg>
+          Alur Data Lintas Modul
+        </button>
+
+        <button id="btnToggleBranches" type="button" class="toggle-chip">
+          Tutup Semua Cabang
+        </button>
+
+        <button id="btnMobileOutline" type="button" class="toggle-chip" style="display:inline-flex;">
+          Mode Daftar HP
+        </button>
+
+        <div class="zoom-group" aria-label="Kontrol zoom kanvas">
+          <button id="btnZoomOut" type="button" class="zoom-btn" aria-label="Perkecil zoom">&minus;</button>
+          <button id="btnZoomReset" type="button" class="zoom-readout" title="Reset 100%"><span id="zoomLabel">92%</span></button>
+          <button id="btnZoomIn" type="button" class="zoom-btn" aria-label="Perbesar zoom">+</button>
+          <button id="btnFitCanvas" type="button" class="zoom-readout" style="border-left:1px solid var(--border-subtle);margin-left:2px;">Fit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="workspace-wrap">
+    <div id="canvasViewport" class="canvas-viewport" aria-label="Kanvas diagram interaktif">
+      <div id="canvasStage" class="canvas-stage">
+        <div id="treeViewRoot"></div>
+        <div id="flowchartViewRoot" style="display:none;"></div>
+      </div>
+
+      <div class="canvas-hud-bottom">
+        <div class="hud-legend">
+          <span class="legend-swatch"><span class="swatch-bar" style="background:var(--accent-primary);"></span>Master / Auth</span>
+          <span class="legend-swatch"><span class="swatch-bar" style="background:var(--accent-pendaftaran);"></span>Pendaftaran</span>
+          <span class="legend-swatch"><span class="swatch-bar" style="background:var(--accent-clinical);"></span>Klinis (RME)</span>
+          <span class="legend-swatch"><span class="swatch-bar" style="background:var(--accent-pharmacy);"></span>Penunjang &amp; Farmasi</span>
+          <span class="legend-swatch"><span class="swatch-bar" style="background:var(--accent-billing);"></span>Kasir &amp; Bridging</span>
+          <span class="legend-swatch" style="color:var(--ink-muted);">Seret kanvas untuk geser, Ctrl+Scroll untuk zoom</span>
+        </div>
+
+        <div id="minimapBox" class="minimap-box" title="Klik untuk melompat ke area kanvas">
+          <svg id="minimapDots" class="minimap-dots" aria-hidden="true"></svg>
+          <div id="minimapRect" class="minimap-viewport-rect"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="outlineViewRoot" class="outline-view" aria-label="Daftar modul terstruktur"></div>
+  </main>
+
+  <!-- Slide-Over Detail Inspector Drawer -->
+  <div id="inspectorBackdrop" class="inspector-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <aside class="inspector-drawer">
+      <div class="drawer-header">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span id="drawerBadge" class="version-pill">MODUL</span>
+            <span id="drawerBreadcrumb" class="drawer-breadcrumb">LOGIN</span>
+          </div>
+          <h2 id="drawerTitle" class="drawer-title">Detail Modul</h2>
+        </div>
+        <button id="btnCloseDrawer" type="button" class="btn btn-icon-sq" aria-label="Tutup panel detail">&times;</button>
+      </div>
+
+      <div class="drawer-tabs-bar">
+        <div class="tab-strip" role="tablist">
+          <button type="button" class="tab-btn is-active" data-tab="visual">1. Visual &amp; Hotspot</button>
+          <button type="button" class="tab-btn" data-tab="steps">2. Alur Langkah (SOP)</button>
+          <button type="button" class="tab-btn" data-tab="req">3. Requirements &amp; RBAC</button>
+          <button type="button" class="tab-btn" data-tab="api">4. Arsitektur API, DB &amp; State</button>
+        </div>
+        <span id="drawerCounter" class="version-pill tabular">1 / 31</span>
+      </div>
+
+      <div class="drawer-body">
+        <div id="drawerSummary" class="summary-banner"></div>
+
+        <!-- Tab 1: Visual & Interactive Preview -->
+        <div id="tab-visual" class="tab-panel">
+          <div class="visual-split">
+            <div class="clinical-frame">
+              <div class="clinical-frame-bar">
+                <span id="mockupRoute" class="route-badge">/simklinik/login</span>
+                <span id="mockupRoleBadge" class="version-pill">Role</span>
+              </div>
+              <div id="mockupBody" class="clinical-frame-body"></div>
+            </div>
+
+            <div class="hotspot-panel">
+              <div class="hotspot-detail-box">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                  <span id="hsNum" class="version-pill mono">1</span>
+                  <strong id="hsTitle" style="font-size:0.86rem;">Komponen</strong>
+                </div>
+                <p id="hsDesc" style="margin:0;font-size:0.8rem;color:var(--ink-secondary);"></p>
+              </div>
+              <div class="hotspot-list" id="hsList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Steps -->
+        <div id="tab-steps" class="tab-panel" style="display:none;">
+          <div id="stepsContainer"></div>
+        </div>
+
+        <!-- Tab 3: Requirements -->
+        <div id="tab-req" class="tab-panel" style="display:none;">
+          <div class="spec-grid-2">
+            <div class="spec-card">
+              <h3>Functional Requirements (FR)</h3>
+              <ul id="frList" class="spec-list"></ul>
+            </div>
+            <div class="spec-card">
+              <h3>Aturan Validasi Input (VR)</h3>
+              <ul id="vrList" class="spec-list"></ul>
+            </div>
+            <div class="spec-card">
+              <h3>Hak Akses &amp; Role (RBAC)</h3>
+              <div id="rbacList"></div>
+            </div>
+            <div class="spec-card">
+              <h3>Integrasi &amp; Audit Trail</h3>
+              <ul id="intList" class="spec-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: API, DB & State -->
+        <div id="tab-api" class="tab-panel" style="display:none;">
+          <div class="spec-grid-2">
+            <div class="spec-card">
+              <h3>Endpoint REST API</h3>
+              <div id="apiMethodEndpoint" class="route-badge" style="display:inline-block;font-size:0.8rem;padding:8px 12px;"></div>
+              <h3 style="margin-top:16px;">Tabel Database Terkait</h3>
+              <div id="apiTables" class="state-flow-row"></div>
+            </div>
+            <div class="spec-card">
+              <h3>Transisi Status (State Machine)</h3>
+              <div id="apiStateFlow" class="state-flow-row"></div>
+              <h3 style="margin-top:16px;">Contoh Payload JSON</h3>
+              <pre id="apiPayload" class="code-block"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button id="btnPrevNode" type="button" class="btn">Sebelumnya</button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:0.74rem;color:var(--ink-muted);">Pintasan keyboard: Panah Kiri/Kanan, Angka 1 sampai 4, Esc</span>
+          <button id="btnCloseFooter" type="button" class="btn">Tutup</button>
+          <button id="btnNextNode" type="button" class="btn btn-primary"><span id="btnNextNodeLabel">Lanjut</span></button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+/* SIMKLINIK Advance Architecture & Flowchart Dataset (28 Modules + Cross Flows + Swimlane BPMN) */
+window.SIMKLINIK_DATA = (function () {
+  const ROLES = [
+    { id: "all", label: "Semua Role" },
+    { id: "Admin", label: "Admin" },
+    { id: "Loket", label: "Petugas Loket" },
+    { id: "Perawat", label: "Perawat" },
+    { id: "Dokter", label: "Dokter" },
+    { id: "LabRad", label: "Analis Lab / Rad" },
+    { id: "Apoteker", label: "Apoteker" },
+    { id: "Kasir", label: "Kasir" },
+    { id: "Manajemen", label: "Manajemen" }
+  ];
+
+  const FLOW_ORDER = [
+    "login",
+    "master_data",
+    "poli",
+    "dokter",
+    "karyawan",
+    "master_obat",
+    "master_tindakan",
+    "master_penjamin",
+    "pendaftaran",
+    "pasien",
+    "antrean_tv",
+    "pelayanan",
+    "pelayanan_poli",
+    "pelayanan_dokter",
+    "dokter_soap",
+    "dokter_diagnosa",
+    "dokter_tindakan",
+    "dokter_resep",
+    "dokter_penunjang",
+    "rme_riwayat",
+    "penunjang_farmasi",
+    "unit_lab",
+    "unit_radiologi",
+    "farmasi_resep",
+    "farmasi_stok",
+    "kasir_bridging",
+    "kasir_billing",
+    "bridging_bpjs",
+    "bridging_satusehat",
+    "laporan",
+    "laporan_lainnya"
+  ];
+
+  /* Cross-Branch Data Flow Connections drawn on Tree View */
+  const CROSS_FLOWS = [
+    { from: "poli", to: "pasien", label: "Jadwal & Kuota Poli" },
+    { from: "dokter", to: "pasien", label: "Jadwal Praktik" },
+    { from: "master_obat", to: "dokter_resep", label: "Formularium & Stok" },
+    { from: "master_tindakan", to: "dokter_tindakan", label: "Tarif Tindakan" },
+    { from: "pasien", to: "antrean_tv", label: "Nomor Antrean" },
+    { from: "pasien", to: "pelayanan_poli", label: "Data Kunjungan" },
+    { from: "pelayanan_poli", to: "dokter_soap", label: "Tanda Vital (TTV)" },
+    { from: "dokter_penunjang", to: "unit_lab", label: "Order Lab" },
+    { from: "dokter_penunjang", to: "unit_radiologi", label: "Order Radiologi" },
+    { from: "unit_lab", to: "rme_riwayat", label: "Hasil Lab" },
+    { from: "dokter_resep", to: "farmasi_resep", label: "E-Resep" },
+    { from: "farmasi_resep", to: "farmasi_stok", label: "Potong Stok FEFO" },
+    { from: "dokter_tindakan", to: "kasir_billing", label: "Tagihan Tindakan" },
+    { from: "farmasi_resep", to: "kasir_billing", label: "Tagihan Obat" },
+    { from: "dokter_diagnosa", to: "bridging_bpjs", label: "Klaim PCare ICD-10" },
+    { from: "dokter_soap", to: "bridging_satusehat", label: "Bundle FHIR" },
+    { from: "kasir_billing", to: "laporan_lainnya", label: "Pendapatan & Shift" }
+  ];
+
+  function pin(num, active, posStyle) {
+    const isAct = num === active;
+    return `<button type="button" data-hotspot="${num}" class="hotspot-pin ${isAct ? "is-active" : ""}" style="${posStyle}" title="Hotspot ${num}">${num}</button>`;
+  }
+
+  /* Compact factory for detailed modules */
+  function buildModule(cfg) {
+    return Object.assign(
+      {
+        roles: ["Admin"],
+        hotspots: [
+          { id: 1, title: "Panel Filter & Pencarian", desc: "Menyaring data aktif berdasarkan kata kunci, unit, atau rentang tanggal." },
+          { id: 2, title: "Aksi Utama Modul", desc: "Tombol aksi primer yang memicu pembuatan, penyimpanan, atau sinkronisasi transaksi." },
+          { id: 3, title: "Tabel / Formulir Inti", desc: "Area kerja utama dengan validasi real-time dan format angka tabular." },
+          { id: 4, title: "Status & Audit Footer", desc: "Menampilkan status sinkronisasi, timestamp perubahan, dan petugas penanggung jawab." }
+        ],
+        steps: [],
+        fr: [],
+        vr: [],
+        rbac: [],
+        integration: [],
+        api: {
+          method: "GET / POST",
+          endpoint: "/api/v1" + cfg.route.replace("/simklinik", ""),
+          dbTables: ["audit_logs"],
+          stateFlow: ["Draft", "Tersimpan", "Terverifikasi"],
+          samplePayload: '{\n  "status": "ok"\n}'
+        }
+      },
+      cfg
+    );
+  }
+
+  const MODULES = {
+    login: buildModule({
+      id: "login",
+      short: "LOGIN",
+      domain: "master",
+      roles: ["Admin", "Loket", "Perawat", "Dokter", "LabRad", "Apoteker", "Kasir", "Manajemen"],
+      badge: "Gerbang Sistem",
+      path: "LOGIN",
+      title: "LOGIN — Autentikasi, Shift & Cabang Klinik",
+      route: "/simklinik/login",
+      summary: "Gerbang masuk terpusat SIMKLINIK dengan autentikasi berbasis role (RBAC), pemilihan cabang klinik, serta penguncian sesi shift kasir dan poli.",
+      hotspots: [
+        { id: 1, title: "Identitas Akun (NIP / Email)", desc: "Validasi akun karyawan aktif di Master Karyawan beserta status lock brute-force." },
+        { id: 2, title: "Kata Sandi & Toggle Visibilitas", desc: "Diverifikasi dengan bcrypt/argon2 dan token sesi JWT berdurasi terbatas." },
+        { id: 3, title: "Pemilihan Cabang Klinik", desc: "Mengisolasi data antrean, stok farmasi, dan transaksi kasir per cabang." },
+        { id: 4, title: "Tombol Masuk & Redirect Role", desc: "Mengarahkan otomatis ke workspace utama sesuai peran (Loket, Poli, Dokter, Farmasi, Kasir)." }
+      ],
+      steps: [
+        { step: "1. Input Kredensial", role: "Semua Staf", action: "Masukkan NIP/Email, kata sandi, dan pilih cabang klinik aktif.", response: "Sistem memvalidasi hash sandi & memeriksa status aktif karyawan." },
+        { step: "2. Pembentukan Sesi RBAC", role: "Sistem Auth", action: "Menghasilkan sesi terenkripsi dan memuat matriks izin modul.", response: "Menu navigasi hanya menampilkan modul yang diizinkan untuk role tersebut." }
+      ],
+      fr: [
+        "FR-01: Autentikasi multi-cabang dengan satu akun terpusat.",
+        "FR-02: Auto-redirect ke halaman kerja utama sesuai role pengguna.",
+        "FR-03: Pencatatan IP address, device, dan timestamp setiap login/logout."
+      ],
+      vr: [
+        "VR-01: NIP/Email & password wajib diisi; maksimal 5x gagal login memicu cooldown 5 menit.",
+        "VR-02: Cabang klinik wajib dipilih sebelum sesi dibuat."
+      ],
+      rbac: [
+        { role: "Semua Role Aktif", access: "Login ke cabang yang ditugaskan" },
+        { role: "Akun Nonaktif", access: "Ditolak otomatis dengan pesan kontak Admin" }
+      ],
+      integration: [
+        "Master Karyawan (verifikasi status aktif & role)",
+        "Audit Trail Keamanan (log login gagal/berhasil)"
+      ],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/auth/login",
+        dbTables: ["users", "branches", "auth_sessions", "audit_logs"],
+        stateFlow: ["Unauthenticated", "MFA / Branch Check", "Active Session", "Expired / Logout"],
+        samplePayload: '{\n  "username": "dr.nadia@klinik.id",\n  "branch_id": "BR-JKT-01",\n  "device": "Poli-Umum-PC2"\n}'
+      },
+      render: (act) => `
+        <div class="mk-box" style="max-width:340px;margin:8px auto;background:#fff;position:relative;padding:16px;">
+          <div style="font-weight:700;font-size:0.9rem;margin-bottom:2px;">Masuk ke SIMKLINIK</div>
+          <div style="font-size:0.72rem;color:var(--ink-muted);margin-bottom:12px;">Gunakan akun karyawan terdaftar</div>
+          <div style="position:relative;margin-bottom:8px;">
+            ${pin(1, act, "top:-6px;right:-6px;")}
+            <label class="mk-label">NIP / Email Staf</label>
+            <input class="mk-input" value="dr.nadia@medisin.id" readonly />
+          </div>
+          <div style="position:relative;margin-bottom:8px;">
+            ${pin(2, act, "top:-6px;right:-6px;")}
+            <label class="mk-label">Kata Sandi</label>
+            <input class="mk-input" type="password" value="••••••••••••" readonly />
+          </div>
+          <div style="position:relative;margin-bottom:12px;">
+            ${pin(3, act, "top:-6px;right:-6px;")}
+            <label class="mk-label">Cabang Klinik</label>
+            <select class="mk-input"><option>Klinik Utama Sehat — Cabang Pusat</option><option>Klinik Pratama — Cabang Timur</option></select>
+          </div>
+          <div style="position:relative;">
+            ${pin(4, act, "top:-6px;right:-6px;")}
+            <button type="button" class="btn btn-primary" style="width:100%;justify-content:center;" onclick="this.textContent='Autentikasi Berhasil → Membuka Konsol Dokter'">Masuk Sistem</button>
+          </div>
+        </div>`
+    }),
+
+    master_data: buildModule({
+      id: "master_data",
+      short: "MASTER DATA",
+      domain: "master",
+      roles: ["Admin", "Manajemen"],
+      badge: "Modul Utama",
+      path: "LOGIN → MASTER DATA",
+      title: "MASTER DATA — Pusat Referensi Induk Klinik",
+      route: "/simklinik/master",
+      summary: "Pusat pengelolaan 6 tabel referensi utama: Poli, Dokter, Karyawan, Obat/Alkes, Tindakan/Tarif, dan Penjamin agar transaksi lintas unit konsisten.",
+      steps: [
+        { step: "1. Audit Kelengkapan Referensi", role: "Admin", action: "Memastikan Poli, Dokter, Tarif, dan Obat sudah terisi sebelum klinik buka.", response: "Indikator kesiapan operasional klinik menampilkan status 100% siap." },
+        { step: "2. Pembaruan Terpusat", role: "Admin", action: "Mengubah tarif atau status aktif data master.", response: "Perubahan berlaku untuk transaksi baru tanpa merusak histori transaksi lama." }
+      ],
+      fr: [
+        "FR-01: Menyediakan 6 sub-modul referensi terintegrasi.",
+        "FR-02: Soft-delete/nonaktif agar rekam medis & invoice historis tetap valid."
+      ],
+      vr: ["VR-01: Kode master bersifat unik per cabang/klinik."],
+      rbac: [
+        { role: "Admin", access: "CRUD penuh seluruh data master" },
+        { role: "Manajemen", access: "Read-only & audit perubahan tarif" }
+      ],
+      integration: ["Pendaftaran", "Pelayanan Klinis", "Farmasi", "Kasir & Bridging"],
+      api: {
+        method: "GET",
+        endpoint: "/api/v1/master/summary",
+        dbTables: ["polyclinics", "doctors", "employees", "items", "tariffs", "insurers"],
+        stateFlow: ["Setup Awal", "Aktif", "Arsip / Nonaktif"],
+        samplePayload: '{\n  "poli_active": 5,\n  "doctors_active": 12,\n  "medicines_sku": 480,\n  "tariffs_count": 96\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          <div class="mk-grid-3" style="margin-bottom:10px;">
+            <div class="mk-box"><div class="mk-label">Poli Aktif</div><strong class="tabular">5 Unit</strong></div>
+            <div class="mk-box"><div class="mk-label">Dokter & Nakes</div><strong class="tabular">12 Aktif</strong></div>
+            <div class="mk-box"><div class="mk-label">SKU Obat & BHP</div><strong class="tabular">480 Item</strong></div>
+          </div>
+          <div style="position:relative;">
+            ${pin(3, act, "top:-10px;left:-10px;")}
+            ${pin(4, act, "bottom:-10px;right:-10px;")}
+            <table class="mk-table">
+              <thead><tr><th>Sub-Modul Master</th><th>Jumlah Data</th><th>Status Sinkron</th></tr></thead>
+              <tbody>
+                <tr><td>Poli & Unit Layanan</td><td class="tabular">5</td><td><span class="mk-badge" style="background:#ecfdf5;color:#047857;">Siap</span></td></tr>
+                <tr><td>Obat, Alkes & BHP</td><td class="tabular">480</td><td><span class="mk-badge" style="background:#eff6ff;color:#1d4ed8;">KFA Mapped</span></td></tr>
+                <tr><td>Tindakan & Tarif</td><td class="tabular">96</td><td><span class="mk-badge" style="background:#ecfdf5;color:#047857;">Siap</span></td></tr>
+                <tr><td>Penjamin (BPJS / Asuransi)</td><td class="tabular">6</td><td><span class="mk-badge" style="background:#f0f9ff;color:#0369a1;">Bridged</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`
+    }),
+
+    poli: buildModule({
+      id: "poli",
+      short: "POLI",
+      domain: "master",
+      roles: ["Admin", "Manajemen"],
+      badge: "Master Data",
+      path: "LOGIN → MASTER DATA → POLI",
+      title: "Master POLI — Unit Layanan, Prefix Antrean & Mapping SATUSEHAT",
+      route: "/simklinik/master/poli",
+      summary: "Mengelola daftar poliklinik (Umum, Gigi, KIA, Mata), prefix nomor antrean (A, B, C), kuota harian, serta kode mapping Poli BPJS PCare dan Location ID SATUSEHAT.",
+      steps: [
+        { step: "1. Tambah Unit Poli", role: "Admin", action: "Isi kode unit, nama poli, prefix antrean, dan tarif jasa konsultasi dasar.", response: "Poli otomatis muncul di loket pendaftaran dan kiosk antrean." },
+        { step: "2. Mapping Kode Eksternal", role: "Admin", action: "Tautkan kode Poli BPJS (mis. 001 Poli Umum) & Location ID SATUSEHAT.", response: "Bridging kunjungan otomatis mengenali lokasi layanan." }
+      ],
+      fr: ["FR-01: CRUD Poli dengan prefix antrean unik.", "FR-02: Mapping kode Poli PCare & FHIR Location."],
+      vr: ["VR-01: Prefix antrean maksimal 2 huruf dan tidak boleh duplikat antar poli aktif."],
+      rbac: [{ role: "Admin", access: "CRUD penuh" }, { role: "Loket/Perawat", access: "Read-only" }],
+      integration: ["Pendaftaran Pasien", "Display TV Antrean", "Bridging BPJS & SATUSEHAT"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/master/polyclinics",
+        dbTables: ["polyclinics"],
+        stateFlow: ["Aktif", "Tutup Sementara", "Nonaktif"],
+        samplePayload: '{\n  "code": "UMM",\n  "name": "Poli Umum",\n  "queue_prefix": "A",\n  "bpjs_poli_code": "001",\n  "base_fee": 50000\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;gap:8px;">
+            <input class="mk-input" style="max-width:210px;" value="Cari kode / nama poli..." readonly />
+            <button type="button" class="btn btn-primary">+ Tambah Poli</button>
+          </div>
+          <div style="position:relative;">
+            ${pin(3, act, "top:12px;left:-10px;")}
+            ${pin(4, act, "bottom:-10px;right:-10px;")}
+            <table class="mk-table">
+              <thead><tr><th>Kode</th><th>Nama Poli</th><th>Prefix</th><th>BPJS</th><th>Tarif Dasar</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">UMM</td><td>Poli Umum</td><td class="mono">A</td><td class="mono">001</td><td class="tabular">Rp 50.000</td></tr>
+                <tr><td class="mono">GIG</td><td>Poli Gigi</td><td class="mono">B</td><td class="mono">002</td><td class="tabular">Rp 75.000</td></tr>
+                <tr><td class="mono">KIA</td><td>Poli KIA & KB</td><td class="mono">C</td><td class="mono">003</td><td class="tabular">Rp 60.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`
+    }),
+
+    dokter: buildModule({
+      id: "dokter",
+      short: "DOKTER",
+      domain: "master",
+      roles: ["Admin", "Manajemen"],
+      badge: "Master Data",
+      path: "LOGIN → MASTER DATA → DOKTER",
+      title: "Master DOKTER — SIP, IHS Practitioner & Jadwal Praktik",
+      route: "/simklinik/master/dokter",
+      summary: "Mengelola profil dokter, masa berlaku STR/SIP, IHS Practitioner ID (SATUSEHAT), kode dokter BPJS, penugasan poli, serta jadwal praktik mingguan.",
+      steps: [
+        { step: "1. Input Legalitas & ID Bridging", role: "Admin", action: "Masukkan nomor STR, SIP, tanggal kedaluwarsa, dan ID Practitioner SATUSEHAT.", response: "Sistem memberi peringatan otomatis 30 hari sebelum SIP berakhir." },
+        { step: "2. Atur Jadwal & Kuota", role: "Admin", action: "Tetapkan hari, jam praktik, dan kuota maksimal pasien per sesi.", response: "Loket pendaftaran memvalidasi ketersediaan dokter secara real-time." }
+      ],
+      fr: ["FR-01: Manajemen jadwal multi-sesi per hari.", "FR-02: Peringatan masa berlaku SIP."],
+      vr: ["VR-01: Jadwal dokter di hari yang sama tidak boleh bentrok jam."],
+      rbac: [{ role: "Admin", access: "CRUD penuh" }, { role: "Loket", access: "Lihat jadwal praktik" }],
+      integration: ["Pendaftaran", "RME Dokter", "SATUSEHAT Practitioner"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/master/doctors",
+        dbTables: ["doctors", "doctor_schedules"],
+        stateFlow: ["Draft", "Aktif Praktik", "Cuti / SIP Kadaluarsa"],
+        samplePayload: '{\n  "name": "dr. Nadia Putri",\n  "sip_number": "503/SIP/2025",\n  "ihs_practitioner_id": "10009880721",\n  "poli_id": "UMM"\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          <div class="mk-grid-2" style="margin-bottom:10px;">
+            <div class="mk-box"><div class="mk-label">Dokter Aktif</div><strong class="tabular">12 Dokter</strong></div>
+            <div class="mk-box"><div class="mk-label">Peringatan SIP &lt; 30 Hari</div><strong class="tabular" style="color:var(--accent-billing);">1 Dokter</strong></div>
+          </div>
+          <div style="position:relative;">
+            ${pin(3, act, "top:12px;left:-10px;")}
+            ${pin(4, act, "bottom:-10px;right:-10px;")}
+            <table class="mk-table">
+              <thead><tr><th>Dokter</th><th>Poli</th><th>Jadwal</th><th>IHS / SIP</th></tr></thead>
+              <tbody>
+                <tr><td>dr. Nadia Putri</td><td>Poli Umum</td><td class="tabular">Sen–Jum 08:00–14:00</td><td><span class="mk-badge" style="background:#ecfdf5;color:#047857;">SIP Aktif</span></td></tr>
+                <tr><td>drg. Rama Wijaya</td><td>Poli Gigi</td><td class="tabular">Sen–Sab 09:00–15:00</td><td><span class="mk-badge" style="background:#fffbeb;color:#b45309;">SIP H-18</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`
+    }),
+
+    karyawan: buildModule({
+      id: "karyawan",
+      short: "KARYAWAN",
+      domain: "master",
+      roles: ["Admin"],
+      badge: "Master Data",
+      path: "LOGIN → MASTER DATA → KARYAWAN",
+      title: "Master KARYAWAN — Staf Klinik & Matriks Hak Akses (RBAC)",
+      route: "/simklinik/master/karyawan",
+      summary: "Mengelola akun seluruh staf klinik (Loket, Perawat, Analis Lab, Apoteker, Kasir, Admin) beserta pemetaan izin granular per modul.",
+      steps: [
+        { step: "1. Buat Akun Staf", role: "Admin", action: "Isi NIP, nama, unit kerja, dan pilih role bawaan.", response: "Akun dibuat dengan kata sandi sementara wajib ganti saat login perdana." },
+        { step: "2. Atur Hak Akses", role: "Admin", action: "Aktifkan atau cabut izin Baca/Tulis/Hapus per modul.", response: "Perubahan hak akses berlaku pada refresh token berikutnya." }
+      ],
+      fr: ["FR-01: Manajemen user & RBAC granular.", "FR-02: Reset password & nonaktifkan akses instan."],
+      vr: ["VR-01: Minimal 1 akun Super Admin harus tetap aktif."],
+      rbac: [{ role: "Admin", access: "CRUD penuh & ubah role" }],
+      integration: ["Login Auth", "Audit Log Aktivitas"],
+      api: {
+        method: "PUT",
+        endpoint: "/api/v1/master/employees/:id/rbac",
+        dbTables: ["employees", "roles", "role_permissions"],
+        stateFlow: ["Aktif", "Suspend", "Resign / Nonaktif"],
+        samplePayload: '{\n  "nip": "EMP-014",\n  "role": "Apoteker",\n  "permissions": ["farmasi.read", "farmasi.dispense", "stok.adjust"]\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          <div style="position:relative;">
+            ${pin(3, act, "top:12px;left:-10px;")}
+            ${pin(4, act, "bottom:-10px;right:-10px;")}
+            <table class="mk-table">
+              <thead><tr><th>NIP</th><th>Nama Staf</th><th>Role RBAC</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">EMP-002</td><td>Siti Rahma, A.Md.Kep</td><td>Perawat Poli</td><td><span class="mk-badge" style="background:#ecfdf5;color:#047857;">Aktif</span></td></tr>
+                <tr><td class="mono">EMP-007</td><td>apt. Bagas Pratama</td><td>Apoteker</td><td><span class="mk-badge" style="background:#ecfdf5;color:#047857;">Aktif</span></td></tr>
+                <tr><td class="mono">EMP-011</td><td>Rina Kusuma</td><td>Kasir & Loket</td><td><span class="mk-badge" style="background:#ecfdf5;color:#047857;">Aktif</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`
+    }),
+
+    master_obat: buildModule({
+      id: "master_obat",
+      short: "OBAT & ALKES",
+      domain: "master",
+      roles: ["Admin", "Apoteker"],
+      badge: "Master Data",
+      path: "LOGIN → MASTER DATA → OBAT & ALKES",
+      title: "Master OBAT, ALKES & BHP — Katalog KFA, Satuan & Harga",
+      route: "/simklinik/master/obat",
+      summary: "Katalog induk obat paten/generik, alkes, dan bahan habis pakai (BHP) lengkap dengan kode KFA SATUSEHAT, satuan bertingkat (Box/Strip/Tablet), stok minimum, dan HNA/HET.",
+      steps: [
+        { step: "1. Daftarkan Item & Kode KFA", role: "Apoteker / Admin", action: "Input nama generik, kekuatan dosis, bentuk sediaan, dan kode KFA.", response: "Item siap dipakai di modul E-Resep Dokter dan Gudang Farmasi." },
+        { step: "2. Set Margin & Stok Minimum", role: "Apoteker", action: "Tentukan harga beli, margin jual, dan batas stok minimum alert.", response: "Sistem menandai item kritis saat stok gudang turun di bawah threshold." }
+      ],
+      fr: ["FR-01: Konversi multi-satuan (1 Box = 10 Strip = 100 Tab).", "FR-02: Mapping kode KFA Kemenkes untuk e-resep SATUSEHAT."],
+      vr: ["VR-01: Harga jual tidak boleh lebih rendah dari HPP tanpa persetujuan Manajemen."],
+      rbac: [{ role: "Apoteker / Admin", access: "CRUD katalog obat" }, { role: "Dokter", access: "Lihat formularium & stok" }],
+      integration: ["E-Resep Dokter", "Gudang Farmasi (FEFO)", "Tindakan Medis (BHP)", "SATUSEHAT Medication"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/master/medicines",
+        dbTables: ["medicines", "medicine_units", "kfa_mappings"],
+        stateFlow: ["Draft", "Formularium Aktif", "Discontinue"],
+        samplePayload: '{\n  "sku": "OBT-042",\n  "name": "Paracetamol 500mg Tab",\n  "kfa_code": "93001012",\n  "min_stock": 100,\n  "sell_price": 1500\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          <div style="position:relative;">
+            ${pin(3, act, "top:12px;left:-10px;")}
+            ${pin(4, act, "bottom:-10px;right:-10px;")}
+            <table class="mk-table">
+              <thead><tr><th>SKU / KFA</th><th>Nama Obat / BHP</th><th>Kategori</th><th>Harga Satuan</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">OBT-042</td><td>Paracetamol 500mg Tab</td><td>Obat Bebas</td><td class="tabular">Rp 1.500</td></tr>
+                <tr><td class="mono">OBT-118</td><td>Amoxicillin 500mg Kap</td><td>Antibiotik</td><td class="tabular">Rp 2.800</td></tr>
+                <tr><td class="mono">BHP-009</td><td>Spuit 3cc Steril</td><td>BHP Tindakan</td><td class="tabular">Rp 4.500</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`
+    }),
+
+    master_tindakan: buildModule({
+      id: "master_tindakan",
+      short: "TINDAKAN & TARIF",
+      domain: "master",
+      roles: ["Admin", "Manajemen"],
+      badge: "Master Data",
+      path: "LOGIN → MASTER DATA → TINDAKAN & TARIF",
+      title: "Master TINDAKAN & TARIF — Jasa Medis, ICD-9-CM & Paket BHP",
+      route: "/simklinik/master/tindakan",
+      summary: "Mengatur daftar tindakan medis & pemeriksaan lab/radiologi beserta komponen jasa klinik, jasa dokter, jasa perawat, kode ICD-9-CM, dan paket BHP bawaan.",
+      steps: [
+        { step: "1. Buat Master Tindakan", role: "Admin", action: "Input nama tindakan, unit terkait, kode ICD-9-CM, dan pembagian fee jasa.", response: "Total tarif dihitung otomatis dari penjumlahan komponen jasa." },
+        { step: "2. Tautkan Paket BHP", role: "Admin", action: "Pilih BHP standar yang otomatis terpakai saat tindakan dijalankan.", response: "Saat dokter memilih tindakan, stok BHP ikut terhitung otomatis." }
+      ],
+      fr: ["FR-01: Pemecahan komponen tarif (Sarana, Jasa Dokter, Jasa Perawat).", "FR-02: Tarif berbeda per Penjamin (Umum vs Asuransi)."],
+      vr: ["VR-01: Total tarif harus sama dengan jumlah seluruh komponen pembentuknya."],
+      rbac: [{ role: "Admin / Manajemen", access: "CRUD tarif" }, { role: "Dokter / Kasir", access: "Read-only" }],
+      integration: ["Tindakan Medis Dokter", "Kasir & Billing", "Laporan Jasa Medis Dokter"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/master/procedures",
+        dbTables: ["procedures", "procedure_tariffs", "procedure_bhp_templates"],
+        stateFlow: ["Draft", "Berlaku", "Arsip Tarif Lama"],
+        samplePayload: '{\n  "code": "TND-015",\n  "name": "Nebulizer / Inhalasi",\n  "icd9_code": "93.94",\n  "doctor_fee": 35000,\n  "clinic_fee": 50000\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          <div style="position:relative;">
+            ${pin(3, act, "top:12px;left:-10px;")}
+            ${pin(4, act, "bottom:-10px;right:-10px;")}
+            <table class="mk-table">
+              <thead><tr><th>Kode</th><th>Nama Tindakan</th><th>ICD-9</th><th>Jasa Dokter</th><th>Total Tarif</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">TND-015</td><td>Nebulizer / Inhalasi</td><td class="mono">93.94</td><td class="tabular">Rp 35.000</td><td class="tabular"><strong>Rp 85.000</strong></td></tr>
+                <tr><td class="mono">TND-022</td><td>Hecting Luka Ringan</td><td class="mono">86.59</td><td class="tabular">Rp 65.000</td><td class="tabular"><strong>Rp 145.000</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`
+    }),
+
+    master_penjamin: buildModule({
+      id: "master_penjamin",
+      short: "PENJAMIN",
+      domain: "master",
+      roles: ["Admin", "Kasir", "Manajemen"],
+      badge: "Master Data",
+      path: "LOGIN → MASTER DATA → PENJAMIN",
+      title: "Master PENJAMIN — Umum, BPJS Kesehatan & Asuransi Swasta",
+      route: "/simklinik/master/penjamin",
+      summary: "Mengatur skema penjamin pembayaran (Tunai/Umum, BPJS PCare, Asuransi Korporat), plafon cakupan, aturan co-pay, dan termin tagihan piutang.",
+      steps: [
+        { step: "1. Daftarkan Penjamin", role: "Admin", action: "Pilih tipe penjamin, skema tarif, dan persentase tanggungan.", response: "Opsi penjamin tampil di registrasi kunjungan dan kasir." }
+      ],
+      fr: ["FR-01: Mendukung skema split-billing (sebagian ditanggung asuransi, selisih dibayar pasien)."],
+      vr: ["VR-01: Nomor kartu penjamin wajib diisi jika bukan pasien Umum."],
+      rbac: [{ role: "Admin", access: "CRUD" }, { role: "Loket / Kasir", access: "Pilih saat registrasi & billing" }],
+      integration: ["Pendaftaran Pasien", "Kasir Billing", "Bridging BPJS"],
+      api: {
+        method: "GET",
+        endpoint: "/api/v1/master/insurers",
+        dbTables: ["insurers", "insurer_contracts"],
+        stateFlow: ["Aktif", "Kontrak Berakhir"],
+        samplePayload: '{\n  "code": "BPJS",\n  "type": "JKN_PCARE",\n  "coverage_percent": 100\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          ${pin(3, act, "bottom:-10px;left:-10px;")}
+          ${pin(4, act, "bottom:-10px;right:-10px;")}
+          <table class="mk-table">
+            <thead><tr><th>Kode</th><th>Nama Penjamin</th><th>Skema</th><th>Status Bridging</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">UMM</td><td>Pasien Umum (Mandiri)</td><td>Bayar Penuh</td><td><span class="mk-badge" style="background:#f1f5f9;color:#334155;">Tunai/QRIS</span></td></tr>
+              <tr><td class="mono">BPJS</td><td>BPJS Kesehatan (FKTP)</td><td>Kapitasi / Non-Kapitasi</td><td><span class="mk-badge" style="background:#ecfdf5;color:#047857;">PCare Aktif</span></td></tr>
+              <tr><td class="mono">ASR-01</td><td>AdMedika Korporat</td><td>Piutang Invoice</td><td><span class="mk-badge" style="background:#eff6ff;color:#1d4ed8;">Split Co-Pay</span></td></tr>
+            </tbody>
+          </table>
+        </div>`
+    }),
+
+    pendaftaran: buildModule({
+      id: "pendaftaran",
+      short: "PENDAFTARAN",
+      domain: "pendaftaran",
+      roles: ["Admin", "Loket"],
+      badge: "Modul Utama",
+      path: "LOGIN → PENDAFTARAN",
+      title: "PENDAFTARAN — Loket Registrasi & Monitoring Antrean Poli",
+      route: "/simklinik/pendaftaran",
+      summary: "Dasbor loket front-office untuk memantau kepadatan antrean per poli, registrasi kunjungan baru/lama, dan pengecekan kepesertaan penjamin.",
+      steps: [
+        { step: "1. Pantau Antrean Loket & Poli", role: "Loket", action: "Lihat ringkasan antrean berjalan per dokter & sisa kuota.", response: "Petugas dapat mengarahkan pasien ke dokter dengan antrean tercepat." }
+      ],
+      fr: ["FR-01: Live counter antrean per poli.", "FR-02: Shortcut ke registrasi pasien & display TV."],
+      vr: ["VR-01: Tidak dapat mendaftarkan ke poli yang jadwal dokternya sudah tutup."],
+      rbac: [{ role: "Loket", access: "Penuh" }, { role: "Perawat/Admin", access: "Lihat status antrean" }],
+      integration: ["Master Poli & Dokter", "Pasien", "Display TV Antrean"],
+      api: {
+        method: "GET",
+        endpoint: "/api/v1/registration/dashboard",
+        dbTables: ["visits", "queues"],
+        stateFlow: ["Menunggu Loket", "Terdaftar Poli", "Batal"],
+        samplePayload: '{\n  "waiting_poli_a": 4,\n  "waiting_poli_b": 2,\n  "total_today": 38\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          <div class="mk-grid-3" style="margin-bottom:10px;">
+            <div class="mk-box"><div class="mk-label">Antrean Poli Umum</div><strong class="tabular">A-014 (4 Menunggu)</strong></div>
+            <div class="mk-box"><div class="mk-label">Antrean Poli Gigi</div><strong class="tabular">B-006 (2 Menunggu)</strong></div>
+            <div class="mk-box"><div class="mk-label">Total Kunjungan Hari Ini</div><strong class="tabular">38 Pasien</strong></div>
+          </div>
+          <div style="position:relative;">
+            ${pin(3, act, "top:12px;left:-10px;")}
+            ${pin(4, act, "bottom:-10px;right:-10px;")}
+            <table class="mk-table">
+              <thead><tr><th>No. Antrean</th><th>Pasien / No. RM</th><th>Poli & Dokter</th><th>Penjamin</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td class="mono"><strong>A-014</strong></td><td>Budi Santoso (RM-00412)</td><td>Umum · dr. Nadia</td><td>BPJS</td><td><span class="mk-badge" style="background:#fffbeb;color:#b45309;">Menunggu TTV</span></td></tr>
+                <tr><td class="mono"><strong>B-006</strong></td><td>Sari Dewi (RM-00891)</td><td>Gigi · drg. Rama</td><td>Umum</td><td><span class="mk-badge" style="background:#eff6ff;color:#1d4ed8;">Diperiksa</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`
+    }),
+
+    pasien: buildModule({
+      id: "pasien",
+      short: "PASIEN & RM",
+      domain: "pendaftaran",
+      roles: ["Admin", "Loket"],
+      badge: "Pendaftaran",
+      path: "LOGIN → PENDAFTARAN → PASIEN",
+      title: "Sub-Menu PASIEN — Registrasi, No. RM Otomatis & Cek BPJS",
+      route: "/simklinik/pendaftaran/pasien",
+      summary: "Mencari pasien lama via NIK/No. RM/Nama atau mendaftarkan pasien baru dengan generator No. RM otomatis, cek status BPJS PCare, dan cetak tiket antrean.",
+      hotspots: [
+        { id: 1, title: "Pencarian Pasien (NIK / RM / Nama)", desc: "Mencegah duplikasi rekam medis dengan pencocokan NIK 16 digit." },
+        { id: 2, title: "Cek Status BPJS / IHS SATUSEHAT", desc: "Verifikasi kepesertaan JKN aktif secara instan dan tarik IHS Number pasien." },
+        { id: 3, title: "Pilihan Poli, Dokter & Penjamin", desc: "Menentukan tujuan kunjungan dan penjamin biaya hari ini." },
+        { id: 4, title: "Simpan & Cetak Tiket Antrean", desc: "Mencatat kunjungan baru dan mengirim nomor ke Display TV Antrean." }
+      ],
+      steps: [
+        { step: "1. Cari atau Buat Pasien", role: "Loket", action: "Ketik NIK/No. RM. Jika baru, lengkapi biodata & riwayat alergi dasar.", response: "No. RM unik dihasilkan otomatis (mis. RM-2026-00912)." },
+        { step: "2. Validasi Penjamin & Poli", role: "Loket", action: "Klik Cek BPJS (bila JKN) dan pilih Poli/Dokter.", response: "Kunjungan tersimpan dan masuk daftar antrean unit Poli." }
+      ],
+      fr: ["FR-01: Deduplikasi pasien berdasarkan NIK 16 digit.", "FR-02: Auto-generate No. RM & cetak gelang/tiket thermal."],
+      vr: ["VR-01: NIK wajib 16 digit angka (kecuali pasien bayi tanpa NIK sementara).", "VR-02: Pasien tidak boleh didaftarkan ganda ke poli yang sama di hari yang sama."],
+      rbac: [{ role: "Loket", access: "Buat & ubah biodata + daftar kunjungan" }, { role: "Dokter/Perawat", access: "Lihat biodata" }],
+      integration: ["Display TV Antrean", "Unit Poli (TTV)", "Bridging BPJS & SATUSEHAT Patient"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/patients/visits",
+        dbTables: ["patients", "visits", "queues"],
+        stateFlow: ["Draft Registrasi", "Terdaftar (Antrean Poli)", "Batal"],
+        samplePayload: '{\n  "nik": "3275011205920004",\n  "poli_id": "UMM",\n  "doctor_id": "DR-01",\n  "insurer_code": "BPJS"\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          <div class="mk-grid-2" style="margin-bottom:8px;">
+            <div class="mk-box">
+              <label class="mk-label">Cari NIK / No. RM / Nama</label>
+              <input class="mk-input" value="3275011205920004 — Budi Santoso" readonly />
+            </div>
+            <div class="mk-box">
+              <label class="mk-label">Status Penjamin & SATUSEHAT</label>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <span class="mk-badge" style="background:#ecfdf5;color:#047857;">BPJS Aktif</span>
+                <span class="mk-badge" style="background:#eff6ff;color:#1d4ed8;">IHS Verified</span>
+              </div>
+            </div>
+          </div>
+          <div style="position:relative;" class="mk-box">
+            ${pin(3, act, "top:-10px;left:-10px;")}
+            ${pin(4, act, "bottom:-10px;right:-10px;")}
+            <div class="mk-grid-2" style="margin-bottom:8px;">
+              <div><label class="mk-label">Tujuan Poli</label><select class="mk-input"><option>Poli Umum — dr. Nadia Putri</option></select></div>
+              <div><label class="mk-label">Jenis Kunjungan</label><select class="mk-input"><option>Rawat Jalan / Sakit</option></select></div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="this.textContent='Tiket A-015 Dicetak & Masuk Antrean Poli'">Daftarkan Kunjungan & Cetak Antrean</button>
+          </div>
+        </div>`
+    }),
+
+    antrean_tv: buildModule({
+      id: "antrean_tv",
+      short: "ANTREAN & TV",
+      domain: "pendaftaran",
+      roles: ["Loket", "Perawat", "Apoteker", "Kasir"],
+      badge: "Front-Office",
+      path: "LOGIN → PENDAFTARAN → KIOSK & DISPLAY TV",
+      title: "KIOSK & DISPLAY TV — Panggilan Suara & Patient Journey Real-Time",
+      route: "/simklinik/pendaftaran/antrean-tv",
+      summary: "Layar antrean ruang tunggu (TV/Kiosk) yang memanggil pasien via Text-to-Speech (TTS) lintas unit: Loket, Poli, Laboratorium, Farmasi, dan Kasir.",
+      steps: [
+        { step: "1. Panggil Nomor Berikutnya", role: "Perawat / Farmasi / Kasir", action: "Klik tombol Panggil pada antrean unit.", response: "Display TV menampilkan nomor besar & memutar audio panggilan." }
+      ],
+      fr: ["FR-01: Update real-time via WebSocket/SSE.", "FR-02: Pelacakan posisi pasien (Poli → Lab → Farmasi → Kasir)."],
+      vr: ["VR-01: Tombol panggil ulang dibatasi jeda minimal 5 detik agar audio tidak bertumpuk."],
+      rbac: [{ role: "Loket/Perawat/Apoteker/Kasir", access: "Trigger panggilan unit masing-masing" }],
+      integration: ["Pendaftaran", "Poli", "Farmasi", "Kasir"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/queues/:id/call",
+        dbTables: ["queues", "queue_events"],
+        stateFlow: ["Menunggu", "Dipanggil", "Dilayani", "Lewat / Recall", "Selesai"],
+        samplePayload: '{\n  "queue_number": "A-015",\n  "counter": "Poli Umum 1",\n  "tts_text": "Nomor antrean A lima belas silakan menuju Poli Umum satu"\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;background:#0f172a;color:#fff;border-radius:10px;padding:14px;">
+          ${pin(1, act, "top:6px;left:6px;")}
+          ${pin(2, act, "top:6px;right:6px;")}
+          ${pin(3, act, "bottom:6px;left:6px;")}
+          ${pin(4, act, "bottom:-10px;right:-10px;")}
+          <div style="font-size:0.7rem;color:#94a3b8;margin-bottom:8px;">DISPLAY RUANG TUNGGU · REAL-TIME</div>
+          <div class="mk-grid-2">
+            <div style="background:#1e293b;border:1px solid #334155;border-radius:8px;padding:12px;text-align:center;">
+              <div style="font-size:0.72rem;color:#93c5fd;">SEDANG DIPANGGIL — POLI UMUM</div>
+              <div class="mono tabular" style="font-size:2rem;font-weight:800;margin:4px 0;">A-014</div>
+              <div style="font-size:0.75rem;color:#cbd5e1;">Budi Santoso · dr. Nadia Putri</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;font-size:0.74rem;">
+              <div style="background:#1e293b;padding:7px 10px;border-radius:6px;display:flex;justify-content:space-between;"><span>Poli Gigi</span><strong class="mono">B-006</strong></div>
+              <div style="background:#1e293b;padding:7px 10px;border-radius:6px;display:flex;justify-content:space-between;"><span>Farmasi (Racik)</span><strong class="mono">F-011</strong></div>
+              <div style="background:#1e293b;padding:7px 10px;border-radius:6px;display:flex;justify-content:space-between;"><span>Kasir 1</span><strong class="mono">K-009</strong></div>
+            </div>
+          </div>
+        </div>`
+    }),
+
+    pelayanan: buildModule({
+      id: "pelayanan",
+      short: "PELAYANAN",
+      domain: "klinis",
+      roles: ["Perawat", "Dokter", "Admin"],
+      badge: "Modul Utama",
+      path: "LOGIN → PELAYANAN",
+      title: "PELAYANAN — Ruang Kerja Klinis & Antrean Pasien Poli",
+      route: "/simklinik/pelayanan",
+      summary: "Hub utama pelayanan klinis rawat jalan yang menghubungkan perawat (triase/TTV), konsol pemeriksaan dokter, serta akses riwayat rekam medis pasien.",
+      steps: [
+        { step: "1. Pilih Unit Poli Kerja", role: "Perawat / Dokter", action: "Pilih unit poli yang ditugaskan hari ini.", response: "Daftar pasien terdaftar di poli tersebut tampil berurutan." }
+      ],
+      fr: ["FR-01: Filter pasien berdasarkan status (Menunggu TTV, Siap Periksa, Selesai)."],
+      vr: ["VR-01: Hanya dokter/perawat yang ditugaskan yang dapat membuka RME pasien."],
+      rbac: [{ role: "Perawat", access: "Panggil & input TTV" }, { role: "Dokter", access: "Pemeriksaan RME penuh" }],
+      integration: ["Pendaftaran", "Poli TTV", "Konsol Dokter"],
+      api: {
+        method: "GET",
+        endpoint: "/api/v1/clinical/queue",
+        dbTables: ["visits", "vital_signs"],
+        stateFlow: ["Terdaftar", "TTV Selesai", "Diperiksa Dokter", "Selesai Poli"],
+        samplePayload: '{\n  "poli": "UMM",\n  "waiting_ttv": 2,\n  "ready_for_doctor": 3\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          ${pin(3, act, "bottom:-10px;left:-10px;")}
+          ${pin(4, act, "bottom:-10px;right:-10px;")}
+          <table class="mk-table">
+            <thead><tr><th>Antrean</th><th>Pasien</th><th>Keluhan Singkat</th><th>Status Klinis</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">A-014</td><td>Budi Santoso (34 th)</td><td>Demam 3 hari, batuk</td><td><span class="mk-badge" style="background:#f0fdfa;color:#0f766e;">Siap Dokter (TTV OK)</span></td></tr>
+              <tr><td class="mono">A-015</td><td>Ani Lestari (28 th)</td><td>Kontrol hipertensi</td><td><span class="mk-badge" style="background:#fffbeb;color:#b45309;">Menunggu TTV</span></td></tr>
+            </tbody>
+          </table>
+        </div>`
+    }),
+
+    pelayanan_poli: buildModule({
+      id: "pelayanan_poli",
+      short: "POLI (TTV)",
+      domain: "klinis",
+      roles: ["Perawat", "Dokter"],
+      badge: "Sub-Menu Pelayanan",
+      path: "LOGIN → PELAYANAN → POLI",
+      title: "Sub-Menu POLI — Skrining Awal & Tanda-Tanda Vital (TTV)",
+      route: "/simklinik/pelayanan/poli",
+      summary: "Layar perawat poli untuk memanggil pasien, mencatat Tanda-Tanda Vital (TD, Nadi, Suhu, RR, SpO2, BB, TB), skrining alergi, dan diteruskan ke konsol Dokter.",
+      hotspots: [
+        { id: 1, title: "Tombol Panggil Antrean Poli", desc: "Memicu panggilan audio di Display TV Ruang Tunggu." },
+        { id: 2, title: "Input Tanda Vital (TTV)", desc: "Tekanan darah, nadi, suhu, respirasi, SpO2 dengan penanda nilai abnormal." },
+        { id: 3, title: "Kalkulasi Antropometri & IMT", desc: "Menghitung Indeks Massa Tubuh otomatis dari Berat & Tinggi Badan." },
+        { id: 4, title: "Kirim ke Antrean Dokter", desc: "Mengubah status kunjungan menjadi Siap Diperiksa Dokter." }
+      ],
+      steps: [
+        { step: "1. Panggil & Ukur TTV", role: "Perawat", action: "Panggil pasien, ukur tensi, suhu, nadi, BB, dan TB.", response: "Sistem menandai nilai kritis (mis. Suhu >= 38°C atau TD >= 140/90) dan menghitung IMT." },
+        { step: "2. Teruskan ke Dokter", role: "Perawat", action: "Konfirmasi riwayat alergi obat/makanan lalu klik Kirim ke Dokter.", response: "Data TTV langsung tampil di panel Objective SOAP Dokter." }
+      ],
+      fr: ["FR-01: Perhitungan IMT otomatis.", "FR-02: Alert alergi warna merah menyala pada header RME."],
+      vr: ["VR-01: Tekanan darah sistolik harus lebih besar dari diastolik; suhu valid 34.0–43.0 °C."],
+      rbac: [{ role: "Perawat", access: "Input & ubah TTV sebelum dikunci dokter" }, { role: "Dokter", access: "Baca & edit selama pemeriksaan" }],
+      integration: ["Display TV Antrean", "01. Asesmen & SOAP", "SATUSEHAT Observation"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/clinical/visits/:id/vitals",
+        dbTables: ["vital_signs", "allergies"],
+        stateFlow: ["Menunggu TTV", "TTV Tercatat", "Siap Dokter"],
+        samplePayload: '{\n  "systolic": 120,\n  "diastolic": 80,\n  "temp_c": 37.8,\n  "weight_kg": 68,\n  "height_cm": 170,\n  "bmi": 23.5\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          <div class="mk-grid-3" style="margin-bottom:8px;">
+            <div class="mk-box"><label class="mk-label">TD (mmHg)</label><input class="mk-input tabular" value="128 / 82" readonly /></div>
+            <div class="mk-box"><label class="mk-label">Suhu (°C)</label><input class="mk-input tabular" value="38.2" style="border-color:var(--accent-danger);" readonly /></div>
+            <div class="mk-box"><label class="mk-label">Nadi / SpO2</label><input class="mk-input tabular" value="88x / 98%" readonly /></div>
+          </div>
+          <div class="mk-box" style="position:relative;">
+            ${pin(3, act, "top:-10px;left:-10px;")}
+            ${pin(4, act, "bottom:-10px;right:-10px;")}
+            <div class="mk-grid-3" style="margin-bottom:8px;">
+              <div><label class="mk-label">Berat (kg)</label><input id="ttvWeight" type="number" class="mk-input tabular" value="68" oninput="window.calcDemoBmi && window.calcDemoBmi()" /></div>
+              <div><label class="mk-label">Tinggi (cm)</label><input id="ttvHeight" type="number" class="mk-input tabular" value="170" oninput="window.calcDemoBmi && window.calcDemoBmi()" /></div>
+              <div><label class="mk-label">IMT Otomatis</label><div id="ttvBmiOut" class="mk-input tabular" style="background:#f0fdfa;font-weight:700;">23.5 (Normal)</div></div>
+            </div>
+            <button type="button" class="btn btn-clinical" onclick="this.textContent='TTV Tersimpan → Masuk Antrean Dokter'">Simpan TTV & Kirim ke Dokter</button>
+          </div>
+        </div>`
+    }),
+
+    pelayanan_dokter: buildModule({
+      id: "pelayanan_dokter",
+      short: "KONSOL DOKTER",
+      domain: "klinis",
+      roles: ["Dokter"],
+      badge: "Konsol RME",
+      path: "LOGIN → PELAYANAN → POLI → DOKTER",
+      title: "Konsol Pemeriksaan DOKTER — Workspace Terpadu 5 Tab Klinis",
+      route: "/simklinik/pelayanan/poli/dokter",
+      summary: "Workspace utama dokter untuk memeriksa pasien dalam satu layar terpadu: Header info pasien & alergi, TTV perawat, serta 5 sub-menu klinis (SOAP, ICD-10, Tindakan, E-Resep, Penunjang).",
+      steps: [
+        { step: "1. Verifikasi Identitas & Alergi", role: "Dokter", action: "Buka kunjungan pasien dan cek banner alergi serta hasil TTV.", response: "Riwayat kunjungan sebelumnya langsung tersedia di sidebar kanan." },
+        { step: "2. Lengkapi 5 Tab & Selesaikan Kunjungan", role: "Dokter", action: "Isi SOAP, ICD-10, Tindakan, E-Resep/Penunjang lalu klik Finalisasi RME.", response: "RME terkunci digital, e-resep masuk Farmasi, dan tagihan masuk Kasir." }
+      ],
+      fr: ["FR-01: Navigasi antar 5 sub-menu tanpa kehilangan input yang belum disimpan (auto-draft).", "FR-02: Finalisasi RME menerbitkan tanda tangan elektronik dokter."],
+      vr: ["VR-01: Kunjungan tidak dapat difinalisasi sebelum minimal 1 Diagnosa ICD-10 dan catatan SOAP terisi."],
+      rbac: [{ role: "Dokter Pemeriksa", access: "Tulis & Finalisasi RME" }, { role: "Perawat", access: "Read-only setelah finalisasi" }],
+      integration: ["01–05 Sub-Menu Dokter", "Farmasi", "Lab/Radiologi", "Kasir", "SATUSEHAT"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/clinical/encounters/:id/finalize",
+        dbTables: ["encounters", "soap_notes", "diagnoses", "prescriptions"],
+        stateFlow: ["In Progress", "Menunggu Hasil Lab", "Finalized (Terkunci)"],
+        samplePayload: '{\n  "encounter_id": "ENC-2026-8812",\n  "send_to_pharmacy": true,\n  "send_to_cashier": true,\n  "sync_satusehat": true\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          <div class="mk-box" style="background:#fff1f2;border-color:#fecdd3;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
+            <div><strong>Budi Santoso · L · 34 th</strong> <span class="mono">(RM-00412)</span></div>
+            <span class="mk-badge" style="background:#be123c;color:#fff;">Alergi: Penisilin</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;">
+            <span class="mk-badge" style="background:#0f766e;color:#fff;">01. SOAP</span>
+            <span class="mk-badge" style="background:#edf3fa;color:#334155;">02. ICD-10</span>
+            <span class="mk-badge" style="background:#edf3fa;color:#334155;">03. Tindakan</span>
+            <span class="mk-badge" style="background:#edf3fa;color:#334155;">04. E-Resep</span>
+            <span class="mk-badge" style="background:#edf3fa;color:#334155;">05. Penunjang</span>
+          </div>
+          <div class="mk-box" style="position:relative;">
+            ${pin(3, act, "top:-10px;left:-10px;")}
+            ${pin(4, act, "bottom:-10px;right:-10px;")}
+            <div class="mk-label">Ringkasan TTV dari Perawat</div>
+            <div style="font-size:0.76rem;margin-bottom:8px;">TD: 128/82 mmHg · Suhu: 38.2 °C · Nadi: 88x/mnt · SpO2: 98%</div>
+            <button type="button" class="btn btn-clinical" onclick="this.textContent='RME Difinalisasi → Terkirim ke Farmasi & Kasir'">Finalisasi Pemeriksaan & Kirim Unit</button>
+          </div>
+        </div>`
+    }),
+
+    dokter_soap: buildModule({
+      id: "dokter_soap",
+      short: "01. SOAP",
+      domain: "klinis",
+      roles: ["Dokter"],
+      badge: "Sub-Menu Dokter",
+      path: "PELAYANAN → POLI → DOKTER → 01. SOAP",
+      title: "01. ASESMEN & SOAP — Catatan Klinis Terstruktur",
+      route: "/simklinik/pelayanan/poli/dokter/soap",
+      summary: "Formulir Rekam Medis Elektronik standar SOAP (Subjective, Objective, Assessment, Plan) dengan template cepat per keluhan dan auto-fill TTV dari perawat.",
+      steps: [
+        { step: "1. Isi Keluhan (S) & Fisik (O)", role: "Dokter", action: "Catat anamnesis keluhan utama dan hasil pemeriksaan fisik.", response: "TTV dari perawat otomatis terisi di bagian Objective." },
+        { step: "2. Catat Penilaian (A) & Rencana (P)", role: "Dokter", action: "Tulis ringkasan klinis, edukasi pasien, dan rencana kontrol.", response: "Draft SOAP tersimpan otomatis setiap 5 detik." }
+      ],
+      fr: ["FR-01: Auto-save draft mencegah kehilangan data jika koneksi terputus.", "FR-02: Template makro keluhan umum."],
+      vr: ["VR-01: Subjective (keluhan utama) wajib diisi minimal 5 karakter."],
+      rbac: [{ role: "Dokter", access: "Tulis & Edit sebelum finalisasi" }],
+      integration: ["TTV Poli", "SATUSEHAT Encounter/Condition", "Riwayat RME"],
+      api: {
+        method: "PUT",
+        endpoint: "/api/v1/clinical/encounters/:id/soap",
+        dbTables: ["soap_notes"],
+        stateFlow: ["Auto-Draft", "Terkunci (Signed)"],
+        samplePayload: '{\n  "subjective": "Demam tinggi 3 hari disertai batuk kering",\n  "objective": "Faring hiperemis (+), Ronkhi (-/-)",\n  "assessment": "Suspek ISPA Akut",\n  "plan": "Terapi simptomatis & istirahat cukup"\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          <div class="mk-grid-2" style="gap:8px;">
+            <div class="mk-box"><label class="mk-label">S — Subjective (Keluhan)</label><textarea class="mk-input" rows="2">Demam tinggi 3 hari, nyeri telan, batuk kering.</textarea></div>
+            <div class="mk-box"><label class="mk-label">O — Objective (Pemeriksaan Fisik)</label><textarea class="mk-input" rows="2">Suhu 38.2°C, Faring hiperemis (+), Cor/Pulmo dbn.</textarea></div>
+            <div class="mk-box" style="position:relative;">${pin(3, act, "top:4px;right:4px;")}<label class="mk-label">A — Assessment</label><textarea class="mk-input" rows="2">Faringitis Akut / ISPA</textarea></div>
+            <div class="mk-box" style="position:relative;">${pin(4, act, "bottom:-10px;right:-10px;")}<label class="mk-label">P — Plan & Edukasi</label><textarea class="mk-input" rows="2">Paracetamol prn, minum air hangat, kontrol bila demam > 5 hari.</textarea></div>
+          </div>
+        </div>`
+    }),
+
+    dokter_diagnosa: buildModule({
+      id: "dokter_diagnosa",
+      short: "02. DIAGNOSA",
+      domain: "klinis",
+      roles: ["Dokter"],
+      badge: "Sub-Menu Dokter",
+      path: "PELAYANAN → POLI → DOKTER → 02. DIAGNOSA",
+      title: "02. DIAGNOSA (ICD-10) — Klasifikasi Penyakit & Peringatan BPJS",
+      route: "/simklinik/pelayanan/poli/dokter/diagnosa",
+      summary: "Pencarian cepat ribuan kode penyakit ICD-10 dengan penanda Diagnosa Primer/Sekunder, status Kasus Baru/Lama, dan flag 144 Diagnosa Tuntas FKTP BPJS.",
+      steps: [
+        { step: "1. Cari Kode ICD-10", role: "Dokter", action: "Ketik nama penyakit (Indonesia/Inggris) atau kode (mis. J02.9).", response: "Daftar kode relevan muncul instan lengkap dengan flag spesialistik/FKTP." },
+        { step: "2. Tetapkan Primer & Status Kasus", role: "Dokter", action: "Pilih 1 Diagnosa Primer dan tandai Kasus Baru atau Lama.", response: "Data masuk ke statistik 10 Besar Penyakit dan payload klaim BPJS/SATUSEHAT." }
+      ],
+      fr: ["FR-01: Mendukung 1 Diagnosa Primer + beberapa Diagnosa Sekunder.", "FR-02: Indikator apakah diagnosa termasuk 144 diagnosa wajib tuntas FKTP."],
+      vr: ["VR-01: Tepat 1 Diagnosa Primer wajib dipilih sebelum kunjungan selesai."],
+      rbac: [{ role: "Dokter", access: "Tambah/Ubah diagnosa" }],
+      integration: ["Bridging BPJS PCare", "SATUSEHAT Condition", "Laporan 10 Besar Penyakit"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/clinical/encounters/:id/diagnoses",
+        dbTables: ["icd10_catalog", "encounter_diagnoses"],
+        stateFlow: ["Draft", "Finalized"],
+        samplePayload: '{\n  "icd10_code": "J02.9",\n  "type": "PRIMARY",\n  "case_status": "NEW"\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          <input class="mk-input" style="margin-bottom:8px;" value="J02.9 — Acute pharyngitis, unspecified (FKTP Tuntas)" readonly />
+          <div style="position:relative;">
+            ${pin(3, act, "top:12px;left:-10px;")}
+            ${pin(4, act, "bottom:-10px;right:-10px;")}
+            <table class="mk-table">
+              <thead><tr><th>Kode ICD-10</th><th>Deskripsi</th><th>Jenis</th><th>Kasus</th></tr></thead>
+              <tbody>
+                <tr><td class="mono"><strong>J02.9</strong></td><td>Acute pharyngitis, unspecified</td><td><span class="mk-badge" style="background:#eff6ff;color:#1d4ed8;">Primer</span></td><td>Baru</td></tr>
+                <tr><td class="mono">R50.9</td><td>Fever, unspecified</td><td><span class="mk-badge" style="background:#f1f5f9;color:#475569;">Sekunder</span></td><td>Baru</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`
+    }),
+
+    dokter_tindakan: buildModule({
+      id: "dokter_tindakan",
+      short: "03. TINDAKAN",
+      domain: "klinis",
+      roles: ["Dokter", "Perawat"],
+      badge: "Sub-Menu Dokter",
+      path: "PELAYANAN → POLI → DOKTER → 03. TINDAKAN",
+      title: "03. TINDAKAN MEDIS — Prosedur, BHP Otomatis & Billing",
+      route: "/simklinik/pelayanan/poli/dokter/tindakan",
+      summary: "Mencatat prosedur klinis (ICD-9-CM), petugas pelaksana (Dokter/Perawat), pemakaian Bahan Habis Pakai (BHP), dan langsung masuk ke tagihan Kasir.",
+      steps: [
+        { step: "1. Pilih Tindakan Medis", role: "Dokter", action: "Pilih tindakan dari Master Tarif dan tentukan pelaksana.", response: "Tarif dan paket BHP bawaan otomatis muncul." },
+        { step: "2. Sesuaikan BHP & Simpan", role: "Dokter / Perawat", action: "Tambah/kurangi jumlah BHP jika ada pemakaian ekstra lalu simpan.", response: "Stok BHP terpotong dan item tagihan terkirim ke Kasir." }
+      ],
+      fr: ["FR-01: Perhitungan jasa medis otomatis.", "FR-02: Pengurangan stok BHP terhubung ke Gudang Farmasi."],
+      vr: ["VR-01: Jumlah tindakan dan BHP minimal bernilai 1."],
+      rbac: [{ role: "Dokter", access: "Input tindakan" }, { role: "Kasir", access: "Lihat rincian tarif" }],
+      integration: ["Master Tindakan", "Gudang BHP", "Kasir Billing", "Laporan Jasa Medis"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/clinical/encounters/:id/procedures",
+        dbTables: ["encounter_procedures", "encounter_bhp_usages"],
+        stateFlow: ["Direncanakan", "Dilaksanakan", "Masuk Billing"],
+        samplePayload: '{\n  "procedure_code": "TND-015",\n  "qty": 1,\n  "executor_id": "DR-01",\n  "total_fee": 85000\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          <div style="position:relative;">
+            ${pin(3, act, "top:12px;left:-10px;")}
+            ${pin(4, act, "bottom:-10px;right:-10px;")}
+            <table class="mk-table">
+              <thead><tr><th>Tindakan</th><th>Pelaksana</th><th>BHP Terpakai</th><th>Subtotal</th></tr></thead>
+              <tbody>
+                <tr><td>Nebulizer / Inhalasi</td><td>Perawat Siti</td><td>Masker Nebu (1 pcs)</td><td class="tabular">Rp 85.000</td></tr>
+                <tr><td>Konsultasi Poli Umum</td><td>dr. Nadia Putri</td><td>—</td><td class="tabular">Rp 50.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`
+    }),
+
+    dokter_resep: buildModule({
+      id: "dokter_resep",
+      short: "04. E-RESEP",
+      domain: "klinis",
+      roles: ["Dokter"],
+      badge: "Sub-Menu Dokter",
+      path: "PELAYANAN → POLI → DOKTER → 04. E-RESEP",
+      title: "04. E-RESEP & OBAT — Cek Alergi, Stok Live & Kirim Farmasi",
+      route: "/simklinik/pelayanan/poli/dokter/resep",
+      summary: "Penulisan resep elektronik (non-racikan maupun racikan puyer/kapsul) dengan pemeriksaan silang alergi pasien, stok real-time gudang farmasi, dan signa terstruktur.",
+      hotspots: [
+        { id: 1, title: "Pencarian Obat + Cek Stok Live", desc: "Menampilkan sisa stok tersedia di apotek agar dokter tidak meresepkan obat kosong." },
+        { id: 2, title: "Alert Kontraindikasi Alergi", desc: "Memperingatkan otomatis jika obat mengandung zat yang memicu alergi pasien." },
+        { id: 3, title: "Mode Non-Racikan & Racikan", desc: "Mendukung racikan dengan perhitungan dosis per bungkus/kapsul." },
+        { id: 4, title: "Kirim ke Antrean Farmasi", desc: "Menerbitkan nomor E-Resep langsung ke layar Apoteker." }
+      ],
+      steps: [
+        { step: "1. Pilih Obat & Aturan Pakai", role: "Dokter", action: "Pilih obat dari formularium, isi jumlah dan signa (mis. 3x1 Sesudah Makan).", response: "Sistem memeriksa stok tersedia dan mengecek silang alergi pasien." },
+        { step: "2. Kirim ke Farmasi", role: "Dokter", action: "Klik Kirim E-Resep.", response: "Antrean resep langsung muncul di modul Farmasi & Apotek." }
+      ],
+      fr: ["FR-01: Cek stok real-time & alert alergi otomatis.", "FR-02: Mendukung resep racikan dan non-racikan."],
+      vr: ["VR-01: Jika stok = 0, resep ditandai 'Resep Luar' (dibeli di luar klinik) dan tidak masuk tagihan kasir."],
+      rbac: [{ role: "Dokter", access: "Buat & revisi resep sebelum diracik" }, { role: "Apoteker", access: "Telaah & substitusi sesuai persetujuan" }],
+      integration: ["Master Obat", "Farmasi E-Resep", "Kasir Billing", "SATUSEHAT MedicationRequest"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/clinical/encounters/:id/prescriptions",
+        dbTables: ["prescriptions", "prescription_items"],
+        stateFlow: ["Draft", "Terkirim ke Farmasi", "Telaah Apoteker", "Diserahkan"],
+        samplePayload: '{\n  "items": [{"sku": "OBT-042", "qty": 10, "signa": "3x1 sesudah makan"}]\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+            <select id="rxDemoSelect" class="mk-input" style="max-width:240px;">
+              <option value="Paracetamol 500mg|10|3x1 prn|1500">Paracetamol 500mg (Stok: 420)</option>
+              <option value="Cetirizine 10mg|10|1x1 malam|2200">Cetirizine 10mg (Stok: 185)</option>
+              <option value="OBH Sirup 100ml|1|3x1 cth|18000">OBH Sirup 100ml (Stok: 34)</option>
+            </select>
+            <button type="button" class="btn btn-primary" onclick="window.addDemoRx && window.addDemoRx()">+ Tambah ke E-Resep</button>
+          </div>
+          <div style="position:relative;">
+            ${pin(3, act, "top:12px;left:-10px;")}
+            ${pin(4, act, "bottom:-10px;right:-10px;")}
+            <table class="mk-table" id="rxDemoTable">
+              <thead><tr><th>Nama Obat</th><th>Jml</th><th>Signa</th><th>Est. Harga</th></tr></thead>
+              <tbody id="rxDemoBody">
+                <tr><td>Paracetamol 500mg Tab</td><td class="tabular">10</td><td>3x1 sesudah makan</td><td class="tabular">Rp 15.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`
+    }),
+
+    dokter_penunjang: buildModule({
+      id: "dokter_penunjang",
+      short: "05. PENUNJANG",
+      domain: "klinis",
+      roles: ["Dokter"],
+      badge: "Sub-Menu Dokter",
+      path: "PELAYANAN → POLI → DOKTER → 05. ORDER PENUNJANG",
+      title: "05. ORDER PENUNJANG — Permintaan Lab, Radiologi & Surat Rujukan",
+      route: "/simklinik/pelayanan/poli/dokter/penunjang",
+      summary: "Mengajukan permintaan pemeriksaan Laboratorium (Darah Lengkap, GDS, Urinalisa), Radiologi (Thorax, USG), atau menerbitkan surat rujukan ke Faskes Tingkat Lanjut.",
+      steps: [
+        { step: "1. Pilih Panel Lab / Radiologi", role: "Dokter", action: "Centang item pemeriksaan dan tulis indikasi klinis.", response: "Order langsung masuk ke antrean Unit Laboratorium / Radiologi." },
+        { step: "2. Pantau Hasil Kembali", role: "Dokter", action: "Terima notifikasi saat analis mengunggah hasil.", response: "Hasil angka/gambar langsung muncul di layar RME dokter untuk keputusan lanjut." }
+      ],
+      fr: ["FR-01: Order Lab & Radiologi elektronik tanpa kertas.", "FR-02: Generate PDF Surat Rujukan BPJS/Umum."],
+      vr: ["VR-01: Indikasi klinis wajib diisi untuk setiap permintaan penunjang."],
+      rbac: [{ role: "Dokter", access: "Buat order & surat rujukan" }],
+      integration: ["Unit Laboratorium", "Unit Radiologi", "Kasir Billing", "Bridging BPJS Rujukan"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/clinical/encounters/:id/orders",
+        dbTables: ["diagnostic_orders", "diagnostic_order_items", "referrals"],
+        stateFlow: ["Requested", "Diproses Unit", "Hasil Tersedia", "Direview Dokter"],
+        samplePayload: '{\n  "type": "LAB",\n  "tests": ["CBC", "GDS"],\n  "clinical_note": "Evaluasi demam hari ke-3"\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          ${pin(3, act, "bottom:-10px;left:-10px;")}
+          ${pin(4, act, "bottom:-10px;right:-10px;")}
+          <div class="mk-grid-2">
+            <div class="mk-box">
+              <div class="mk-label">Order Lab Terpilih</div>
+              <div style="font-size:0.78rem;">[x] Darah Lengkap (CBC) — Rp 95.000</div>
+              <div style="font-size:0.78rem;">[x] Gula Darah Sewaktu — Rp 25.000</div>
+              <button type="button" class="btn btn-clinical" style="margin-top:8px;" onclick="this.textContent='Order Terkirim ke Unit Lab'">Kirim ke Unit Lab</button>
+            </div>
+            <div class="mk-box">
+              <div class="mk-label">Status Hasil Masuk</div>
+              <div style="font-size:0.76rem;color:var(--accent-pharmacy);font-weight:700;">Menunggu Pengambilan Sampel (LAB-008)</div>
+            </div>
+          </div>
+        </div>`
+    }),
+
+    rme_riwayat: buildModule({
+      id: "rme_riwayat",
+      short: "RIWAYAT RME",
+      domain: "klinis",
+      roles: ["Dokter", "Perawat"],
+      badge: "Rekam Medis",
+      path: "LOGIN → PELAYANAN → RIWAYAT RME TERPADU",
+      title: "RIWAYAT RME TERPADU — Timeline Kunjungan, Alergi & Hasil Lab",
+      route: "/simklinik/pelayanan/rme-riwayat",
+      summary: "Lini masa rekam medis longitudinal pasien lintas kunjungan: riwayat diagnosa ICD-10, tren tekanan darah/gula darah, obat yang pernah diminum, dan hasil lab terdahulu.",
+      steps: [
+        { step: "1. Tinjau Kronologi Kunjungan", role: "Dokter", action: "Pilih tanggal kunjungan sebelumnya atau lihat grafik tren TTV.", response: "Dokter melihat riwayat lengkap untuk menghindari duplikasi terapi." }
+      ],
+      fr: ["FR-01: Timeline kronologis SOAP, Resep, dan Hasil Lab.", "FR-02: Cetak Resume Medis PDF."],
+      vr: ["VR-01: Akses dibatasi hanya untuk tenaga medis yang berwenang (UU Kesehatan/PMK 24/2022)."],
+      rbac: [{ role: "Dokter / Perawat", access: "Read-only teraudit" }, { role: "Non-Medis", access: "Dilarang membuka isi klinis" }],
+      integration: ["Semua Sub-Menu Dokter", "Unit Lab & Radiologi", "SATUSEHAT"],
+      api: {
+        method: "GET",
+        endpoint: "/api/v1/patients/:id/medical-history",
+        dbTables: ["encounters", "soap_notes", "lab_results"],
+        stateFlow: ["Arsip Terenkripsi", "Read-Only Audit"],
+        samplePayload: '{\n  "patient_rm": "RM-00412",\n  "total_visits": 7,\n  "chronic_flags": ["Hipertensi"]\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          ${pin(3, act, "bottom:-10px;left:-10px;")}
+          ${pin(4, act, "bottom:-10px;right:-10px;")}
+          <table class="mk-table">
+            <thead><tr><th>Tanggal</th><th>Poli / Dokter</th><th>Diagnosa Utama</th><th>Terapi / Hasil Lab</th></tr></thead>
+            <tbody>
+              <tr><td class="tabular">18 Des 2026</td><td>Umum · dr. Nadia</td><td>J02.9 Faringitis Akut</td><td>Paracetamol, Order CBC</td></tr>
+              <tr><td class="tabular">02 Nov 2026</td><td>Umum · dr. Nadia</td><td>I10 Hipertensi Esensial</td><td>Amlodipine 5mg (TD 145/90)</td></tr>
+            </tbody>
+          </table>
+        </div>`
+    }),
+
+    penunjang_farmasi: buildModule({
+      id: "penunjang_farmasi",
+      short: "PENUNJANG & FARMASI",
+      domain: "penunjang",
+      roles: ["LabRad", "Apoteker", "Admin"],
+      badge: "Modul Utama",
+      path: "LOGIN → PENUNJANG & FARMASI",
+      title: "PENUNJANG & FARMASI — Eksekusi Order Klinis & Logistik Obat",
+      route: "/simklinik/penunjang-farmasi",
+      summary: "Kelompok unit eksekutor yang menerima order elektronik dari Dokter: Unit Laboratorium, Unit Radiologi, Loket Farmasi (E-Resep), dan Gudang Stok FEFO.",
+      steps: [
+        { step: "1. Pantau Order Masuk Real-Time", role: "Analis / Apoteker", action: "Pilih antrean order Lab, Radiologi, atau E-Resep baru.", response: "Daftar antrean disortir berdasarkan prioritas CITO dan waktu masuk." }
+      ],
+      fr: ["FR-01: Notifikasi real-time saat dokter mengirim order/resep baru."],
+      vr: ["VR-01: Order berstatus CITO selalu muncul di urutan teratas."],
+      rbac: [{ role: "LabRad / Apoteker", access: "Eksekusi unit masing-masing" }],
+      integration: ["Konsol Dokter", "Kasir Billing", "Laporan Inventori"],
+      api: {
+        method: "GET",
+        endpoint: "/api/v1/fulfillment/queues",
+        dbTables: ["diagnostic_orders", "prescriptions"],
+        stateFlow: ["Antrean Masuk", "Diproses", "Selesai"],
+        samplePayload: '{\n  "lab_pending": 3,\n  "rad_pending": 1,\n  "pharmacy_pending": 5\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          ${pin(3, act, "bottom:-10px;left:-10px;")}
+          ${pin(4, act, "bottom:-10px;right:-10px;")}
+          <div class="mk-grid-3">
+            <div class="mk-box"><div class="mk-label">Antrean Lab</div><strong class="tabular">3 Order (1 CITO)</strong></div>
+            <div class="mk-box"><div class="mk-label">Antrean Radiologi</div><strong class="tabular">1 Order</strong></div>
+            <div class="mk-box"><div class="mk-label">E-Resep Farmasi</div><strong class="tabular">5 Resep</strong></div>
+          </div>
+        </div>`
+    }),
+
+    unit_lab: buildModule({
+      id: "unit_lab",
+      short: "LABORATORIUM",
+      domain: "penunjang",
+      roles: ["LabRad", "Dokter"],
+      badge: "Penunjang Medis",
+      path: "LOGIN → PENUNJANG & FARMASI → LABORATORIUM",
+      title: "Unit LABORATORIUM — Sampling, Input Hasil & Nilai Rujukan",
+      route: "/simklinik/penunjang/lab",
+      summary: "Menerima order pemeriksaan lab dari dokter, mencetak label barcode sampel, menginput hasil kuantitatif dengan penanda otomatis di luar nilai normal (High/Low), dan mengirim hasil ke RME.",
+      steps: [
+        { step: "1. Terima Order & Ambil Sampel", role: "Analis Lab", action: "Verifikasi order masuk dan catat jam pengambilan sampel darah/urin.", response: "Status berubah menjadi 'Sampel Diambil'." },
+        { step: "2. Input & Validasi Hasil", role: "Analis Lab", action: "Masukkan nilai hasil uji (mis. Leukosit, Trombosit, GDS).", response: "Sistem menandai flag High/Low otomatis dan mengirim hasil ke RME Dokter + Kasir." }
+      ],
+      fr: ["FR-01: Penandaan otomatis nilai kritis (Critical Value Alert) ke Dokter.", "FR-02: Cetak hasil laboratorium PDF berlogo klinik."],
+      vr: ["VR-01: Hasil tidak bisa dipublikasikan sebelum divalidasi oleh Analis/Penanggung Jawab Lab."],
+      rbac: [{ role: "Analis Lab", access: "Input & validasi hasil" }, { role: "Dokter", access: "Lihat hasil & cetak" }],
+      integration: ["05. Order Penunjang", "Riwayat RME", "Kasir Billing", "SATUSEHAT DiagnosticReport"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/lab/orders/:id/results",
+        dbTables: ["lab_samples", "lab_results"],
+        stateFlow: ["Ordered", "Sampling", "Testing", "Validated (Tampil di RME)"],
+        samplePayload: '{\n  "hb": 13.8,\n  "leukosit": 14200,\n  "flag": "HIGH",\n  "gds": 108\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          ${pin(3, act, "bottom:-10px;left:-10px;")}
+          ${pin(4, act, "bottom:-10px;right:-10px;")}
+          <table class="mk-table">
+            <thead><tr><th>Parameter Uji</th><th>Hasil</th><th>Satuan</th><th>Nilai Rujukan</th><th>Flag</th></tr></thead>
+            <tbody>
+              <tr><td>Hemoglobin (Hb)</td><td class="tabular">13.8</td><td>g/dL</td><td class="tabular">13.0–17.0</td><td><span class="mk-badge" style="background:#ecfdf5;color:#047857;">Normal</span></td></tr>
+              <tr><td>Leukosit (WBC)</td><td class="tabular"><strong>14.200</strong></td><td>/µL</td><td class="tabular">4.000–10.000</td><td><span class="mk-badge" style="background:#fff1f2;color:#be123c;">HIGH</span></td></tr>
+            </tbody>
+          </table>
+        </div>`
+    }),
+
+    unit_radiologi: buildModule({
+      id: "unit_radiologi",
+      short: "RADIOLOGI",
+      domain: "penunjang",
+      roles: ["LabRad", "Dokter"],
+      badge: "Penunjang Medis",
+      path: "LOGIN → PENUNJANG & FARMASI → RADIOLOGI",
+      title: "Unit RADIOLOGI — Ekspertise, Upload Citra & RME",
+      route: "/simklinik/penunjang/radiologi",
+      summary: "Menangani antrean pemeriksaan Rontgen/USG, mengunggah lampiran citra radiologi, menuliskan bacaan ekspertise dokter radiologi, dan menautkannya ke RME pasien.",
+      steps: [
+        { step: "1. Proses Citra & Upload", role: "Radiografer", action: "Lakukan pemeriksaan sesuai order dan unggah citra JPEG/DICOM.", response: "Citra tersimpan aman dan siap dibaca ekspertise." },
+        { step: "2. Finalisasi Ekspertise", role: "Dokter Radiologi", action: "Isi kesan/kesimpulan klinis lalu klik Publikasikan.", response: "Hasil langsung dapat dibuka oleh dokter pengirim di Poli." }
+      ],
+      fr: ["FR-01: Viewer lampiran citra radiologi langsung di RME."],
+      vr: ["VR-01: Format unggahan dibatasi gambar/DICOM valid dengan ukuran maks 25MB."],
+      rbac: [{ role: "Radiografer / Dokter Rad", access: "Upload & ekspertise" }, { role: "Dokter Poli", access: "Lihat hasil" }],
+      integration: ["05. Order Penunjang", "Riwayat RME", "Kasir Billing"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/radiology/orders/:id/expertise",
+        dbTables: ["radiology_studies", "radiology_reports"],
+        stateFlow: ["Ordered", "Imaging Done", "Expertise Signed"],
+        samplePayload: '{\n  "modality": "X-RAY THORAX PA",\n  "impression": "Cor dalam batas normal, pulmo tak tampak infiltrat"\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          ${pin(3, act, "bottom:-10px;left:-10px;")}
+          ${pin(4, act, "bottom:-10px;right:-10px;")}
+          <div class="mk-grid-2">
+            <div class="mk-box" style="background:#0f172a;color:#e2e8f0;text-align:center;padding:24px 10px;">
+              <div class="mono" style="font-size:0.74rem;">CITRA THORAX PA</div>
+              <div style="font-size:0.68rem;color:#94a3b8;margin-top:4px;">Lampiran Terverifikasi · 2.4 MB</div>
+            </div>
+            <div class="mk-box">
+              <div class="mk-label">Kesan Ekspertise</div>
+              <div style="font-size:0.76rem;">Cor tidak membesar. Sinus kostofrenikus lancip. Pulmo bersih.</div>
+            </div>
+          </div>
+        </div>`
+    }),
+
+    farmasi_resep: buildModule({
+      id: "farmasi_resep",
+      short: "FARMASI (E-RESEP)",
+      domain: "penunjang",
+      roles: ["Apoteker"],
+      badge: "Farmasi",
+      path: "LOGIN → PENUNJANG & FARMASI → FARMASI E-RESEP",
+      title: "Farmasi E-RESEP — Telaah Resep, Dispensing FEFO & Etiket",
+      route: "/simklinik/farmasi/resep",
+      summary: "Menangani resep masuk dari Dokter: telaah 7 benar obat, pemilihan batch otomatis berdasarkan First Expired First Out (FEFO), cetak etiket/stiker obat, dan penyerahan (KIE).",
+      hotspots: [
+        { id: 1, title: "Antrean E-Resep Dokter", desc: "Menampilkan resep baru real-time beserta status pembayaran kasir." },
+        { id: 2, title: "Checklist Telaah Resep", desc: "Verifikasi kesesuaian pasien, dosis, interaksi obat, dan duplikasi terapi." },
+        { id: 3, title: "Pemilihan Batch FEFO Otomatis", desc: "Sistem memilih nomor batch yang paling cepat kedaluwarsa secara otomatis." },
+        { id: 4, title: "Cetak Etiket & Serahkan Obat", desc: "Mencatat waktu serah terima obat dan memotong kartu stok." }
+      ],
+      steps: [
+        { step: "1. Telaah & Siapkan Obat", role: "Apoteker", action: "Cek kesesuaian resep & batch FEFO yang dialokasikan sistem.", response: "Stok di-reserve sementara untuk mencegah rebutan antar resep." },
+        { step: "2. Cetak Etiket & Serahkan", role: "Apoteker", action: "Cetak etiket aturan pakai dan serahkan ke pasien setelah lunas/terverifikasi.", response: "Stok resmi terpotong dan tagihan obat terkunci di Kasir." }
+      ],
+      fr: ["FR-01: Alokasi batch otomatis berdasarkan FEFO.", "FR-02: Cetak etiket thermal otomatis berisi nama, RM, obat, dan signa."],
+      vr: ["VR-01: Obat yang sudah melewati tanggal kedaluwarsa diblokir keras oleh sistem."],
+      rbac: [{ role: "Apoteker / TTK", access: "Telaah, racik & serah obat" }],
+      integration: ["04. E-Resep Dokter", "Gudang Stok FEFO", "Kasir Billing", "SATUSEHAT MedicationDispense"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/pharmacy/prescriptions/:id/dispense",
+        dbTables: ["prescriptions", "dispense_batches", "stock_ledger"],
+        stateFlow: ["Resep Masuk", "Telaah", "Disiapkan", "Diserahkan"],
+        samplePayload: '{\n  "rx_id": "RX-9021",\n  "batch_allocated": "BCH-2609",\n  "exp_date": "2027-08-01",\n  "status": "DISPENSED"\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          <div class="mk-box" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
+            <div><strong>RX-9021 · Budi Santoso</strong> <span class="mk-badge" style="background:#ecfdf5;color:#047857;">Telaah Lolos</span></div>
+            <button type="button" class="btn btn-primary" onclick="this.textContent='Etiket Dicetak & Stok FEFO Terpotong'">Serahkan & Cetak Etiket</button>
+          </div>
+          <div style="position:relative;">
+            ${pin(3, act, "top:12px;left:-10px;")}
+            ${pin(4, act, "bottom:-10px;right:-10px;")}
+            <table class="mk-table">
+              <thead><tr><th>Obat</th><th>Qty</th><th>Batch (FEFO)</th><th>Exp Date</th></tr></thead>
+              <tbody>
+                <tr><td>Paracetamol 500mg</td><td class="tabular">10</td><td class="mono">BCH-2609</td><td class="tabular">Aug 2027</td></tr>
+                <tr><td>Ambroxol 30mg</td><td class="tabular">10</td><td class="mono">BCH-2611</td><td class="tabular">Nov 2027</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`
+    }),
+
+    farmasi_stok: buildModule({
+      id: "farmasi_stok",
+      short: "STOK & FEFO",
+      domain: "penunjang",
+      roles: ["Apoteker", "Admin", "Manajemen"],
+      badge: "Inventori",
+      path: "LOGIN → PENUNJANG & FARMASI → GUDANG STOK & FEFO",
+      title: "GUDANG OBAT, BATCH & FEFO — Kartu Stok, Retur & Stok Opname",
+      route: "/simklinik/farmasi/stok",
+      summary: "Pengawasan inventori apotek secara real-time per nomor batch & tanggal kedaluwarsa, pencatatan barang masuk (PO/Faktur), mutasi antar unit, serta stok opname berkala.",
+      steps: [
+        { step: "1. Penerimaan Faktur Supplier", role: "Apoteker", action: "Input faktur pembelian, nomor batch, dan tanggal kedaluwarsa.", response: "Saldo kartu stok bertambah dan harga beli rata-rata diperbarui." },
+        { step: "2. Monitoring Alert Expired & Minimum", role: "Apoteker", action: "Pantau daftar obat mendekati kadaluarsa (< 90 hari) atau di bawah stok min.", response: "Sistem menyorot item kritis untuk segera diorder atau diretur." }
+      ],
+      fr: ["FR-01: Ledger kartu stok (Masuk, Keluar Resep, Keluar BHP, Penyesuaian Opname).", "FR-02: Peringatan expired H-90."],
+      vr: ["VR-01: Penyesuaian selisih stok opname wajib menyertakan alasan dan otorisasi Apoteker/Admin."],
+      rbac: [{ role: "Apoteker", access: "Kelola penerimaan & opname" }, { role: "Manajemen", access: "Audit nilai persediaan" }],
+      integration: ["Master Obat", "Farmasi E-Resep", "Tindakan BHP", "Laporan Persediaan"],
+      api: {
+        method: "GET",
+        endpoint: "/api/v1/pharmacy/inventory/batches",
+        dbTables: ["inventory_batches", "stock_ledger", "stock_opnames"],
+        stateFlow: ["Tersedia", "Near Expired (<90h)", "Stok Kritis", "Expired (Blokir)"],
+        samplePayload: '{\n  "sku": "OBT-042",\n  "total_qty": 420,\n  "near_expired_batches": 0\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          ${pin(3, act, "bottom:-10px;left:-10px;")}
+          ${pin(4, act, "bottom:-10px;right:-10px;")}
+          <table class="mk-table">
+            <thead><tr><th>Obat / BHP</th><th>Batch</th><th>Exp Date</th><th>Sisa Stok</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Paracetamol 500mg</td><td class="mono">BCH-2609</td><td class="tabular">Aug 2027</td><td class="tabular">420</td><td><span class="mk-badge" style="background:#ecfdf5;color:#047857;">Aman</span></td></tr>
+              <tr><td>Vitamin C 500mg</td><td class="mono">BCH-2501</td><td class="tabular">Feb 2027</td><td class="tabular">45</td><td><span class="mk-badge" style="background:#fffbeb;color:#b45309;">Near Exp H-60</span></td></tr>
+            </tbody>
+          </table>
+        </div>`
+    }),
+
+    kasir_bridging: buildModule({
+      id: "kasir_bridging",
+      short: "KASIR & BRIDGING",
+      domain: "kasir",
+      roles: ["Kasir", "Admin", "Loket"],
+      badge: "Modul Utama",
+      path: "LOGIN → KASIR & BRIDGING NASIONAL",
+      title: "KASIR & BRIDGING NASIONAL — Penyelesaian Tagihan & Ekosistem Kemenkes/BPJS",
+      route: "/simklinik/kasir-bridging",
+      summary: "Lapisan penyelesaian finansial dan kepatuhan regulasi nasional: Kasir Billing Terpadu, Bridging BPJS Kesehatan (PCare/Antrol), dan Integrasi SATUSEHAT FHIR.",
+      steps: [
+        { step: "1. Verifikasi Penyelesaian Transaksi", role: "Kasir / Sistem", action: "Menghimpun seluruh tagihan klinis sekaligus memantau antrean sync BPJS & SATUSEHAT.", response: "Kunjungan dinyatakan tuntas secara finansial dan administratif." }
+      ],
+      fr: ["FR-01: Konsolidasi status bayar & status kirim bridging dalam satu dasbor."],
+      vr: ["VR-01: Kunjungan yang belum lunas/klaim tidak masuk tutup buku harian."],
+      rbac: [{ role: "Kasir", access: "Billing & pembayaran" }, { role: "Admin", access: "Monitoring log bridging" }],
+      integration: ["Pelayanan Klinis", "Farmasi", "Laporan Keuangan"],
+      api: {
+        method: "GET",
+        endpoint: "/api/v1/finance-bridging/status",
+        dbTables: ["invoices", "bpjs_sync_logs", "satusehat_logs"],
+        stateFlow: ["Unpaid / Pending Sync", "Settled & Synced"],
+        samplePayload: '{\n  "unpaid_invoices": 2,\n  "bpjs_synced_pct": 98.4,\n  "satusehat_synced_pct": 96.1\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          ${pin(3, act, "bottom:-10px;left:-10px;")}
+          ${pin(4, act, "bottom:-10px;right:-10px;")}
+          <div class="mk-grid-3">
+            <div class="mk-box"><div class="mk-label">Tagihan Menunggu Kasir</div><strong class="tabular">2 Pasien</strong></div>
+            <div class="mk-box"><div class="mk-label">Sync BPJS PCare</div><strong class="tabular" style="color:var(--accent-pharmacy);">98.4% Sukses</strong></div>
+            <div class="mk-box"><div class="mk-label">Sync SATUSEHAT FHIR</div><strong class="tabular" style="color:var(--accent-primary);">96.1% Sukses</strong></div>
+          </div>
+        </div>`
+    }),
+
+    kasir_billing: buildModule({
+      id: "kasir_billing",
+      short: "KASIR BILLING",
+      domain: "kasir",
+      roles: ["Kasir", "Manajemen"],
+      badge: "Keuangan",
+      path: "LOGIN → KASIR & BRIDGING → KASIR BILLING",
+      title: "KASIR & BILLING TERPADU — Auto-Tagihan, Split Penjamin & Tutup Shift",
+      route: "/simklinik/kasir/billing",
+      summary: "Menggabungkan otomatis biaya Registrasi, Konsultasi, Tindakan Medis, Lab/Radiologi, dan Obat Farmasi. Mendukung diskon, split billing penjamin, QRIS/Tunai/EDC, dan tutup shift.",
+      hotspots: [
+        { id: 1, title: "Rincian Tagihan Otomatis", desc: "Menarik komponen biaya langsung dari Dokter, Lab, dan Farmasi tanpa input ulang." },
+        { id: 2, title: "Skema Penjamin & Diskon", desc: "Menghitung selisih tanggungan asuransi/BPJS vs biaya mandiri pasien." },
+        { id: 3, title: "Kalkulator Pembayaran Multi-Metode", desc: "Mendukung Tunai (kembalian otomatis), QRIS, Debit/Kredit, dan Piutang." },
+        { id: 4, title: "Cetak Kwitansi & Tutup Shift", desc: "Mencatat nomor invoice resmi dan mengunci laci kasir di akhir shift." }
+      ],
+      steps: [
+        { step: "1. Verifikasi Rincian Invoice", role: "Kasir", action: "Pilih pasien selesai periksa dan periksa daftar item biaya.", response: "Subtotal biaya konsultasi, tindakan, lab, dan obat terhitung otomatis." },
+        { step: "2. Terima Pembayaran & Cetak", role: "Kasir", action: "Pilih metode bayar, masukkan nominal terima, dan klik Lunasi.", response: "Kwitansi dicetak, status pasien menjadi Selesai, dan izin serah obat Farmasi terbuka." }
+      ],
+      fr: ["FR-01: Konsolidasi otomatis lintas unit.", "FR-02: Laporan serah terima kas (Cash Drawer Reconciliation) per shift."],
+      vr: ["VR-01: Nominal bayar tunai tidak boleh kurang dari total tagihan pasien."],
+      rbac: [{ role: "Kasir", access: "Buat invoice, terima bayar & tutup shift" }, { role: "Manajemen", access: "Approve void/diskon khusus" }],
+      integration: ["Tindakan Dokter", "Lab/Radiologi", "Farmasi", "Laporan Kasir"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/cashier/invoices/:id/pay",
+        dbTables: ["invoices", "invoice_items", "payments", "cashier_shifts"],
+        stateFlow: ["Open Billing", "Menunggu Bayar", "Lunas (Paid)", "Void (Butuh Approval)"],
+        samplePayload: '{\n  "invoice_no": "INV-2026-0912",\n  "grand_total": 270000,\n  "method": "CASH",\n  "paid_amount": 300000,\n  "change_amount": 30000\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          <table class="mk-table" style="margin-bottom:8px;">
+            <thead><tr><th>Komponen Biaya</th><th>Unit Asal</th><th>Subtotal</th></tr></thead>
+            <tbody>
+              <tr><td>Konsultasi + Nebulizer</td><td>Poli Umum</td><td class="tabular">Rp 135.000</td></tr>
+              <tr><td>Lab CBC + GDS</td><td>Laboratorium</td><td class="tabular">Rp 120.000</td></tr>
+              <tr><td>Paracetamol 500mg (10 tab)</td><td>Farmasi</td><td class="tabular">Rp 15.000</td></tr>
+            </tbody>
+          </table>
+          <div class="mk-box" style="position:relative;">
+            ${pin(3, act, "top:-10px;left:-10px;")}
+            ${pin(4, act, "bottom:-10px;right:-10px;")}
+            <div class="mk-grid-3" style="align-items:end;">
+              <div><div class="mk-label">Total Tagihan</div><strong class="tabular" style="font-size:0.95rem;">Rp 270.000</strong></div>
+              <div><label class="mk-label">Uang Diterima (Rp)</label><input id="cashPaidInput" type="number" class="mk-input tabular" value="300000" oninput="window.calcDemoChange && window.calcDemoChange()" /></div>
+              <div><div class="mk-label">Kembalian</div><strong id="cashChangeOut" class="tabular" style="color:var(--accent-pharmacy);">Rp 30.000</strong></div>
+            </div>
+            <button type="button" class="btn btn-primary" style="margin-top:8px;" onclick="this.textContent='Lunas (INV-2026-0912) · Kwitansi Dicetak'">Proses Pembayaran & Cetak Kwitansi</button>
+          </div>
+        </div>`
+    }),
+
+    bridging_bpjs: buildModule({
+      id: "bridging_bpjs",
+      short: "BPJS PCARE",
+      domain: "kasir",
+      roles: ["Admin", "Loket", "Dokter"],
+      badge: "Bridging Nasional",
+      path: "LOGIN → KASIR & BRIDGING → BPJS PCARE & ANTROL",
+      title: "Bridging BPJS KESEHATAN — PCare, Antrean Online & Rujukan",
+      route: "/simklinik/bridging/bpjs",
+      summary: "Integrasi dua arah dengan API BPJS Kesehatan (PCare & Antrean Online FKTP): validasi kepesertaan, kirim data pendaftaran & kunjungan, pencatatan diagnosa & obat, serta retry antrean gagal.",
+      steps: [
+        { step: "1. Verifikasi Kepesertaan saat Daftar", role: "Loket", action: "Validasi nomor kartu BPJS atau NIK terhadap endpoint Peserta PCare.", response: "Status aktif/tunggakan dan Faskes terdaftar langsung tampil." },
+        { step: "2. Kirim Kunjungan & Task Antrol", role: "Sistem Otomatis", action: "Saat RME selesai, sistem mengirim payload kunjungan + ICD-10 ke BPJS.", response: "Nomor Kunjungan BPJS tersimpan; jika gagal jaringan masuk antrean retry otomatis." }
+      ],
+      fr: ["FR-01: Queue retry otomatis dengan exponential backoff saat server BPJS timeout.", "FR-02: Pelacakan Task ID Antrean Online."],
+      vr: ["VR-01: Kunjungan BPJS wajib menyertakan kode dokter dan ICD-10 yang valid di katalog BPJS."],
+      rbac: [{ role: "Admin", access: "Konfigurasi ConsID & Retry log" }, { role: "Loket / Dokter", access: "Trigger cek peserta & rujukan" }],
+      integration: ["Pendaftaran Pasien", "02. Diagnosa ICD-10", "05. Order Penunjang (Rujukan)"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/bridging/bpjs/kunjungan",
+        dbTables: ["bpjs_sync_logs", "bpjs_config"],
+        stateFlow: ["Queued", "Sent to PCare", "Ack (No. Kunjungan)", "Retry Needed"],
+        samplePayload: '{\n  "noKartu": "0001234567890",\n  "kdPoli": "001",\n  "kdDiag1": "J02.9",\n  "kdStatusPulang": "3"\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          ${pin(3, act, "bottom:-10px;left:-10px;")}
+          ${pin(4, act, "bottom:-10px;right:-10px;")}
+          <table class="mk-table">
+            <thead><tr><th>Kunjungan</th><th>Endpoint PCare</th><th>Kode Diag</th><th>Status Sync</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">VST-8812</td><td>POST /kunjungan</td><td class="mono">J02.9</td><td><span class="mk-badge" style="background:#ecfdf5;color:#047857;">201 · NoKunj #4491</span></td></tr>
+              <tr><td class="mono">VST-8810</td><td>POST /pendaftaran</td><td class="mono">I10</td><td><span class="mk-badge" style="background:#fffbeb;color:#b45309;">Auto-Retry (1/3)</span></td></tr>
+            </tbody>
+          </table>
+        </div>`
+    }),
+
+    bridging_satusehat: buildModule({
+      id: "bridging_satusehat",
+      short: "SATUSEHAT",
+      domain: "kasir",
+      roles: ["Admin", "Manajemen"],
+      badge: "Bridging Nasional",
+      path: "LOGIN → KASIR & BRIDGING → SATUSEHAT FHIR",
+      title: "Integrasi SATUSEHAT (Kemenkes RI) — Bundle HL7 FHIR Otomatis",
+      route: "/simklinik/bridging/satusehat",
+      summary: "Mengubah data klinis SIMKLINIK menjadi resource standar HL7 FHIR Kemenkes RI: Patient IHS, Practitioner, Location, Encounter, Observation (TTV), Condition (ICD-10), dan Medication.",
+      steps: [
+        { step: "1. Pemetaan Master ke IHS & KFA", role: "Admin", action: "Pastikan Organization ID, Location Poli, Practitioner Dokter, dan KFA Obat terisi.", response: "Validasi pre-flight SATUSEHAT menunjukkan kesiapan koneksi OAuth2." },
+        { step: "2. Pengiriman Bundle Kunjungan", role: "Worker Otomatis", action: "Setelah RME difinalisasi, worker mengirim resource FHIR secara berurutan.", response: "UUID resource SATUSEHAT tersimpan di setiap catatan RME." }
+      ],
+      fr: ["FR-01: Token OAuth2 otomatis diperbarui sebelum kedaluwarsa.", "FR-02: Log payload JSON FHIR & tombol kirim ulang manual."],
+      vr: ["VR-01: Pengiriman Encounter ditolak bila IHS Patient atau IHS Practitioner kosong."],
+      rbac: [{ role: "Admin", access: "Monitoring, token & retry" }, { role: "Manajemen", access: "Lihat persentase kepatuhan RME" }],
+      integration: ["Master Poli/Dokter/Obat", "Pasien", "TTV Poli", "SOAP & ICD-10", "E-Resep"],
+      api: {
+        method: "POST",
+        endpoint: "/api/v1/bridging/satusehat/sync-encounter",
+        dbTables: ["satusehat_logs", "satusehat_mappings"],
+        stateFlow: ["Pending FHIR", "Encounter Sent", "Condition & Observation Sent", "Complete"],
+        samplePayload: '{\n  "resourceType": "Encounter",\n  "status": "finished",\n  "subject": "Patient/P02478375538",\n  "diagnosis_icd10": "J02.9"\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          ${pin(3, act, "bottom:-10px;left:-10px;")}
+          ${pin(4, act, "bottom:-10px;right:-10px;")}
+          <table class="mk-table">
+            <thead><tr><th>Resource FHIR</th><th>Sumber Modul</th><th>ID SATUSEHAT</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Encounter</td><td>Konsol Dokter</td><td class="mono">enc-9f2a...41c</td><td><span class="mk-badge" style="background:#ecfdf5;color:#047857;">201 Created</span></td></tr>
+              <tr><td class="mono">Observation (TTV)</td><td>Poli Perawat</td><td class="mono">obs-7c1b...88e</td><td><span class="mk-badge" style="background:#ecfdf5;color:#047857;">201 Created</span></td></tr>
+              <tr><td class="mono">Condition (ICD-10)</td><td>02. Diagnosa</td><td class="mono">cond-3d8a...10b</td><td><span class="mk-badge" style="background:#ecfdf5;color:#047857;">201 Created</span></td></tr>
+            </tbody>
+          </table>
+        </div>`
+    }),
+
+    laporan: buildModule({
+      id: "laporan",
+      short: "LAPORAN & KPI",
+      domain: "laporan",
+      roles: ["Manajemen", "Admin", "Kasir"],
+      badge: "Modul Utama",
+      path: "LOGIN → LAPORAN & ANALITIK",
+      title: "LAPORAN & ANALITIK — Dashboard Kinerja Operasional & Keuangan",
+      route: "/simklinik/laporan",
+      summary: "Dashboard eksekutif klinik menampilkan tren kunjungan pasien (Umum vs BPJS), pendapatan harian/bulanan per unit (Poli, Tindakan, Lab, Farmasi), serta waktu tunggu rata-rata.",
+      steps: [
+        { step: "1. Filter Rentang Waktu & Cabang", role: "Manajemen", action: "Pilih periode harian, bulanan, atau perbandingan antar cabang.", response: "KPI dan grafik distribusi unit terhitung ulang secara instan." }
+      ],
+      fr: ["FR-01: Agregasi pendapatan per unit layanan.", "FR-02: Pengukuran SLA waktu tunggu pasien (Loket → Poli → Farmasi)."],
+      vr: ["VR-01: Angka pendapatan hanya menghitung invoice berstatus Lunas atau Klaim Terverifikasi."],
+      rbac: [{ role: "Manajemen / Owner", access: "Akses seluruh cabang & margin" }, { role: "Admin", access: "Laporan operasional cabang" }],
+      integration: ["Pendaftaran", "Pelayanan", "Farmasi", "Kasir Billing"],
+      api: {
+        method: "GET",
+        endpoint: "/api/v1/reports/kpi-overview",
+        dbTables: ["visits", "invoices", "invoice_items"],
+        stateFlow: ["Real-time Query", "Daily Snapshot"],
+        samplePayload: '{\n  "visits_month": 1142,\n  "revenue_month": 184500000,\n  "avg_wait_minutes": 14\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          ${pin(3, act, "bottom:-10px;left:-10px;")}
+          ${pin(4, act, "bottom:-10px;right:-10px;")}
+          <div class="mk-grid-3" style="margin-bottom:8px;">
+            <div class="mk-box"><div class="mk-label">Kunjungan Bulan Ini</div><strong class="tabular">1.142 Pasien</strong></div>
+            <div class="mk-box"><div class="mk-label">Omzet Bruto</div><strong class="tabular">Rp 184.500.000</strong></div>
+            <div class="mk-box"><div class="mk-label">Rata-Rata Tunggu</div><strong class="tabular">14 Menit</strong></div>
+          </div>
+          <div class="mk-box">
+            <div class="mk-label">Kontribusi Pendapatan per Unit</div>
+            <div style="font-size:0.76rem;">Poli & Tindakan: 48% · Farmasi: 37% · Lab & Radiologi: 15%</div>
+          </div>
+        </div>`
+    }),
+
+    laporan_lainnya: buildModule({
+      id: "laporan_lainnya",
+      short: "REKAP & EKSPOR",
+      domain: "laporan",
+      roles: ["Manajemen", "Admin", "Kasir", "Apoteker"],
+      badge: "Sub-Menu Laporan",
+      path: "LOGIN → LAPORAN & ANALITIK → REKAP & EKSPOR",
+      title: "REKAP & LAINNYA — 10 Besar Penyakit, Jasa Medis & Ekspor Dinkes",
+      route: "/simklinik/laporan/rekap-lainnya",
+      summary: "Laporan tabular siap ekspor (Excel/PDF/CSV): 10 Besar Penyakit ICD-10 (RL/Dinkes), Rekap Jasa Medis Dokter & Perawat, Pemakaian Obat Narkotika/Psikotropika, dan Audit Log.",
+      steps: [
+        { step: "1. Pilih Jenis Rekap & Ekspor", role: "Manajemen / Admin", action: "Pilih jenis laporan (10 Besar Penyakit, Jasa Medis, Kasir, Stok), filter tanggal, lalu ekspor.", response: "File XLSX/PDF terunduh dengan header klinik resmi dan stempel tanggal." }
+      ],
+      fr: ["FR-01: Ekspor multi-format (PDF cetak, XLSX, CSV terproteksi formula injection).", "FR-02: Rekap pembagian fee jasa medis otomatis."],
+      vr: ["VR-01: Ekspor data pasien mentah hanya diizinkan untuk Admin/Manajemen dan tercatat di Audit Log."],
+      rbac: [{ role: "Manajemen / Admin", access: "Ekspor semua laporan" }, { role: "Kasir", access: "Rekap shift kasir sendiri" }],
+      integration: ["Diagnosa ICD-10", "Tindakan Medis", "Kasir Shift", "Gudang Farmasi"],
+      api: {
+        method: "GET",
+        endpoint: "/api/v1/reports/export?type=top10_icd10&format=xlsx",
+        dbTables: ["encounter_diagnoses", "procedure_tariffs", "audit_logs"],
+        stateFlow: ["Generate Query", "Sanitized Export", "Logged"],
+        samplePayload: '{\n  "top_1": {"icd10": "J02.9", "cases": 184},\n  "top_2": {"icd10": "I10", "cases": 142}\n}'
+      },
+      render: (act) => `
+        <div style="position:relative;">
+          ${pin(1, act, "top:-10px;left:-10px;")}
+          ${pin(2, act, "top:-10px;right:-10px;")}
+          ${pin(3, act, "bottom:-10px;left:-10px;")}
+          ${pin(4, act, "bottom:-10px;right:-10px;")}
+          <table class="mk-table">
+            <thead><tr><th>Peringkat</th><th>Kode ICD-10</th><th>Nama Penyakit</th><th>Jumlah Kasus</th></tr></thead>
+            <tbody>
+              <tr><td class="tabular">1</td><td class="mono">J02.9</td><td>Faringitis Akut (ISPA)</td><td class="tabular"><strong>184</strong></td></tr>
+              <tr><td class="mono tabular">2</td><td class="mono">I10</td><td>Hipertensi Esensial</td><td class="tabular"><strong>142</strong></td></tr>
+              <tr><td class="tabular">3</td><td class="mono">E11.9</td><td>Diabetes Melitus Tipe 2</td><td class="tabular"><strong>96</strong></td></tr>
+            </tbody>
+          </table>
+        </div>`
+    })
+  };
+
+  /* Swimlane End-to-End Flowchart Definition (6 Lanes x 9 Columns) */
+  const SWIMLANE_LANES = [
+    { id: "lane-patient", title: "Pasien / Kiosk", sub: "Kedatangan & Tunggu" },
+    { id: "lane-loket", title: "Loket Pendaftaran", sub: "Identitas & Penjamin" },
+    { id: "lane-perawat", title: "Perawat / Poli", sub: "Triase & TTV" },
+    { id: "lane-dokter", title: "Dokter (RME)", sub: "SOAP, ICD-10 & Order" },
+    { id: "lane-penunjang", title: "Lab / Rad / Farmasi", sub: "Hasil & Dispensing" },
+    { id: "lane-kasir", title: "Kasir & Bridging", sub: "Billing, BPJS, SATUSEHAT" }
+  ];
+
+  const SWIMLANE_NODES = [
+    // Row 0: Pasien / Kiosk
+    { id: "fc-start", lane: 0, col: 0, type: "terminal", title: "Pasien Datang", sub: "Ambil Tiket Kiosk", moduleId: "antrean_tv" },
+    { id: "fc-tunggu-poli", lane: 0, col: 3, type: "process", step: "04", title: "Tunggu Display TV", sub: "Panggilan Poli", moduleId: "antrean_tv" },
+    { id: "fc-end", lane: 0, col: 8, type: "terminal-end", title: "Pasien Pulang", sub: "Obat & Kwitansi", moduleId: "laporan" },
+
+    // Row 1: Loket Pendaftaran
+    { id: "fc-dec-baru", lane: 1, col: 0, type: "decision", step: "01", title: "Pasien Baru?", sub: "Cek NIK / No. RM", moduleId: "pasien" },
+    { id: "fc-reg-rm", lane: 1, col: 1, type: "process", step: "02", title: "Registrasi & No. RM", sub: "Input Biodata & Alergi", moduleId: "pasien" },
+    { id: "fc-dec-bpjs", lane: 1, col: 2, type: "decision", step: "03", title: "Penjamin BPJS?", sub: "Cek PCare / Umum", moduleId: "bridging_bpjs" },
+
+    // Row 2: Perawat / Poli
+    { id: "fc-ttv", lane: 2, col: 3, type: "process", step: "05", title: "Skrining & TTV", sub: "TD, Suhu, Nadi, IMT", moduleId: "pelayanan_poli" },
+
+    // Row 3: Dokter
+    { id: "fc-soap", lane: 3, col: 4, type: "process", step: "06", title: "Asesmen SOAP & ICD-10", sub: "Pemeriksaan Dokter", moduleId: "dokter_soap" },
+    { id: "fc-dec-lab", lane: 3, col: 5, type: "decision", step: "07", title: "Perlu Penunjang?", sub: "Order Lab / Rad?", moduleId: "dokter_penunjang" },
+    { id: "fc-tindakan-resep", lane: 3, col: 6, type: "process", step: "09", title: "Tindakan & E-Resep", sub: "ICD-9, BHP & Obat", moduleId: "dokter_resep" },
+
+    // Row 4: Lab / Rad / Farmasi
+    { id: "fc-lab-rad", lane: 4, col: 5, type: "process", step: "08", title: "Unit Lab / Radiologi", sub: "Sampling & Hasil RME", moduleId: "unit_lab" },
+    { id: "fc-farmasi", lane: 4, col: 7, type: "process", step: "10", title: "Farmasi & FEFO", sub: "Telaah, Racik & Etiket", moduleId: "farmasi_resep" },
+
+    // Row 5: Kasir & Bridging
+    { id: "fc-kasir", lane: 5, col: 7, type: "process", step: "11", title: "Kasir & Billing", sub: "Total / Split / QRIS", moduleId: "kasir_billing" },
+    { id: "fc-bridging", lane: 5, col: 8, type: "process", step: "12", title: "Sync BPJS & SATUSEHAT", sub: "PCare + FHIR + Laporan", moduleId: "bridging_satusehat" }
+  ];
+
+  const SWIMLANE_EDGES = [
+    { from: "fc-start", to: "fc-dec-baru", label: "" },
+    { from: "fc-dec-baru", to: "fc-reg-rm", label: "Ya (Baru)", kind: "yes" },
+    { from: "fc-dec-baru", to: "fc-dec-bpjs", label: "Lama", kind: "no" },
+    { from: "fc-reg-rm", to: "fc-dec-bpjs", label: "" },
+    { from: "fc-dec-bpjs", to: "fc-tunggu-poli", label: "Antrean" },
+    { from: "fc-tunggu-poli", to: "fc-ttv", label: "Panggil" },
+    { from: "fc-ttv", to: "fc-soap", label: "TTV OK" },
+    { from: "fc-soap", to: "fc-dec-lab", label: "" },
+    { from: "fc-dec-lab", to: "fc-lab-rad", label: "Ya", kind: "yes" },
+    { from: "fc-dec-lab", to: "fc-tindakan-resep", label: "Tidak", kind: "no" },
+    { from: "fc-lab-rad", to: "fc-tindakan-resep", label: "Hasil Masuk" },
+    { from: "fc-tindakan-resep", to: "fc-farmasi", label: "E-Resep" },
+    { from: "fc-tindakan-resep", to: "fc-kasir", label: "Tagihan" },
+    { from: "fc-farmasi", to: "fc-kasir", label: "Biaya Obat" },
+    { from: "fc-kasir", to: "fc-bridging", label: "Lunas/Klaim" },
+    { from: "fc-bridging", to: "fc-end", label: "Selesai" }
+  ];
+
+  const SIM_SCENARIOS = {
+    umum_lab: {
+      name: "Skenario A: Pasien Umum + Order Lab + E-Resep",
+      steps: [
+        { node: "fc-start", note: "Pasien umum datang dan mengambil nomor antrean loket di Kiosk." },
+        { node: "fc-dec-baru", note: "Petugas loket mengecek NIK—pasien belum pernah berobat di klinik." },
+        { node: "fc-reg-rm", note: "Biodata diinput dan sistem membuat No. RM baru (RM-2026-00912)." },
+        { node: "fc-dec-bpjs", note: "Penjamin dipilih Umum (Mandiri), lanjut antre ke Poli Umum." },
+        { node: "fc-tunggu-poli", note: "Display TV memanggil nomor A-014 menuju ruang perawat Poli Umum." },
+        { node: "fc-ttv", note: "Perawat mencatat TTV: TD 128/82, Suhu 38.2°C, IMT 23.5." },
+        { node: "fc-soap", note: "Dokter mengisi asesmen SOAP & diagnosa utama J02.9 (Faringitis Akut)." },
+        { node: "fc-dec-lab", note: "Dokter memutuskan perlu cek Darah Lengkap (CBC) & GDS." },
+        { node: "fc-lab-rad", note: "Analis Lab mengambil sampel & menginput hasil (Leukosit 14.200 HIGH)." },
+        { node: "fc-tindakan-resep", note: "Dokter mencatat tindakan Nebulizer & mengirim E-Resep ke Farmasi." },
+        { node: "fc-farmasi", note: "Apoteker menelaah resep & mengalokasikan obat berdasarkan batch FEFO." },
+        { node: "fc-kasir", note: "Kasir menerima tagihan gabungan Rp 270.000, pasien bayar Tunai/QRIS." },
+        { node: "fc-bridging", note: "Worker mengirim Encounter, Observation & Condition ke SATUSEHAT Kemenkes." },
+        { node: "fc-end", note: "Pasien menerima obat + kwitansi resmi dan pulang." }
+      ]
+    },
+    bpjs_langsung: {
+      name: "Skenario B: Pasien Lama BPJS (Tanpa Penunjang Lab)",
+      steps: [
+        { node: "fc-start", note: "Pasien BPJS mengambil antrean Poli Umum." },
+        { node: "fc-dec-baru", note: "Pasien lama ditemukan lewat NIK / No. RM yang sudah tersimpan." },
+        { node: "fc-dec-bpjs", note: "Loket klik Cek Kepesertaan PCare BPJS → Status AKTIF, antrean diterbitkan." },
+        { node: "fc-tunggu-poli", note: "Pasien dipanggil via Display TV Antrean." },
+        { node: "fc-ttv", note: "Perawat mencatat tanda vital rutin (TD 140/90)." },
+        { node: "fc-soap", note: "Dokter memeriksa riwayat RME & menetapkan ICD-10 I10 (Hipertensi)." },
+        { node: "fc-dec-lab", note: "Tidak memerlukan pemeriksaan Lab/Radiologi tambahan." },
+        { node: "fc-tindakan-resep", note: "Dokter meresepkan Amlodipine 5mg lewat E-Resep." },
+        { node: "fc-farmasi", note: "Apoteker menyiapkan obat & cetak etiket aturan pakai." },
+        { node: "fc-kasir", note: "Billing ditanggung penuh oleh skema Kapitasi BPJS (Rp 0 pasien)." },
+        { node: "fc-bridging", note: "Sistem mengirim klaim kunjungan ke PCare BPJS & bundle FHIR ke SATUSEHAT." },
+        { node: "fc-end", note: "Pasien menerima obat dan selesai berobat." }
+      ]
+    }
+  };
+
+  return {
+    ROLES,
+    FLOW_ORDER,
+    CROSS_FLOWS,
+    MODULES,
+    SWIMLANE_LANES,
+    SWIMLANE_NODES,
+    SWIMLANE_EDGES,
+    SIM_SCENARIOS
+  };
+})();
+
+</script>
+  <script>
+/* SIMKLINIK Advance Interactive Flowchart & Architecture Engine */
+(function () {
+  const {
+    ROLES,
+    FLOW_ORDER,
+    CROSS_FLOWS,
+    MODULES,
+    SWIMLANE_LANES,
+    SWIMLANE_NODES,
+    SWIMLANE_EDGES,
+    SIM_SCENARIOS
+  } = window.SIMKLINIK_DATA;
+
+  const state = {
+    viewMode: "tree", // 'tree' | 'flowchart'
+    activeRole: "all",
+    showDataFlows: true,
+    branchesCollapsed: false,
+    activeNodeId: null,
+    activeTab: "visual", // 'visual' | 'steps' | 'req' | 'api'
+    activeHotspot: 1,
+    searchQuery: "",
+    // Canvas pan/zoom
+    scale: 0.92,
+    panX: 30,
+    panY: 16,
+    isPanning: false,
+    panStartX: 0,
+    panStartY: 0,
+    didDrag: false,
+    // Swimlane simulation
+    simScenarioKey: "umum_lab",
+    simActive: false,
+    simStepIdx: 0
+  };
+
+  /* DOM Refs */
+  const el = {
+    canvasViewport: document.getElementById("canvasViewport"),
+    canvasStage: document.getElementById("canvasStage"),
+    treeViewRoot: document.getElementById("treeViewRoot"),
+    flowchartViewRoot: document.getElementById("flowchartViewRoot"),
+    outlineViewRoot: document.getElementById("outlineViewRoot"),
+    roleLensBar: document.getElementById("roleLensBar"),
+    searchInput: document.getElementById("searchInput"),
+    searchClear: document.getElementById("searchClear"),
+    searchKbd: document.getElementById("searchKbd"),
+    searchResultsPop: document.getElementById("searchResultsPop"),
+    zoomLabel: document.getElementById("zoomLabel"),
+    minimapDots: document.getElementById("minimapDots"),
+    minimapRect: document.getElementById("minimapRect"),
+    minimapBox: document.getElementById("minimapBox"),
+    btnToggleFlows: document.getElementById("btnToggleFlows"),
+    btnToggleBranches: document.getElementById("btnToggleBranches"),
+    btnMobileOutline: document.getElementById("btnMobileOutline"),
+    // Drawer
+    backdrop: document.getElementById("inspectorBackdrop"),
+    drawerTitle: document.getElementById("drawerTitle"),
+    drawerBreadcrumb: document.getElementById("drawerBreadcrumb"),
+    drawerBadge: document.getElementById("drawerBadge"),
+    drawerCounter: document.getElementById("drawerCounter"),
+    drawerSummary: document.getElementById("drawerSummary"),
+    mockupRoute: document.getElementById("mockupRoute"),
+    mockupRoleBadge: document.getElementById("mockupRoleBadge"),
+    mockupBody: document.getElementById("mockupBody"),
+    hsNum: document.getElementById("hsNum"),
+    hsTitle: document.getElementById("hsTitle"),
+    hsDesc: document.getElementById("hsDesc"),
+    hsList: document.getElementById("hsList"),
+    stepsContainer: document.getElementById("stepsContainer"),
+    frList: document.getElementById("frList"),
+    vrList: document.getElementById("vrList"),
+    rbacList: document.getElementById("rbacList"),
+    intList: document.getElementById("intList"),
+    apiMethodEndpoint: document.getElementById("apiMethodEndpoint"),
+    apiTables: document.getElementById("apiTables"),
+    apiStateFlow: document.getElementById("apiStateFlow"),
+    apiPayload: document.getElementById("apiPayload"),
+    btnPrevNode: document.getElementById("btnPrevNode"),
+    btnNextNode: document.getElementById("btnNextNode"),
+    btnNextNodeLabel: document.getElementById("btnNextNodeLabel")
+  };
+
+  /* Interactive Demo Callbacks inside Mockups */
+  window.calcDemoBmi = function () {
+    const w = parseFloat(document.getElementById("ttvWeight")?.value || "0");
+    const h = parseFloat(document.getElementById("ttvHeight")?.value || "0");
+    const out = document.getElementById("ttvBmiOut");
+    if (!out || !w || !h) return;
+    const bmi = w / Math.pow(h / 100, 2);
+    let cat = "Normal";
+    if (bmi < 18.5) cat = "Kurus";
+    else if (bmi >= 25 && bmi < 30) cat = "Berlebih";
+    else if (bmi >= 30) cat = "Obesitas";
+    out.textContent = `${bmi.toFixed(1)} (${cat})`;
+  };
+
+  window.addDemoRx = function () {
+    const sel = document.getElementById("rxDemoSelect");
+    const tbody = document.getElementById("rxDemoBody");
+    if (!sel || !tbody) return;
+    const [name, qty, signa, price] = sel.value.split("|");
+    const total = Number(qty) * Number(price);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${name}</td><td class="tabular">${qty}</td><td>${signa}</td><td class="tabular">Rp ${total.toLocaleString("id-ID")}</td>`;
+    tbody.appendChild(tr);
+  };
+
+  window.calcDemoChange = function () {
+    const paid = Number(document.getElementById("cashPaidInput")?.value || 0);
+    const out = document.getElementById("cashChangeOut");
+    if (!out) return;
+    const diff = paid - 270000;
+    out.textContent = diff >= 0 ? `Rp ${diff.toLocaleString("id-ID")}` : `Kurang Rp ${Math.abs(diff).toLocaleString("id-ID")}`;
+    out.style.color = diff >= 0 ? "var(--accent-pharmacy)" : "var(--accent-danger)";
+  };
+
+  /* Tree Structure Definition */
+  const TREE_BRANCHES = [
+    {
+      id: "master_data",
+      branchDomId: "br-master",
+      children: [
+        { id: "poli" },
+        { id: "dokter" },
+        { id: "karyawan" },
+        { id: "master_obat" },
+        { id: "master_tindakan" },
+        { id: "master_penjamin" }
+      ]
+    },
+    {
+      id: "pendaftaran",
+      branchDomId: "br-pendaftaran",
+      children: [{ id: "pasien" }, { id: "antrean_tv" }]
+    },
+    {
+      id: "pelayanan",
+      branchDomId: "br-pelayanan",
+      children: [
+        {
+          id: "pelayanan_poli",
+          branchDomId: "br-poli-dokter",
+          children: [
+            {
+              id: "pelayanan_dokter",
+              branchDomId: "br-dokter-subs",
+              children: [
+                { id: "dokter_soap" },
+                { id: "dokter_diagnosa" },
+                { id: "dokter_tindakan" },
+                { id: "dokter_resep" },
+                { id: "dokter_penunjang" }
+              ]
+            }
+          ]
+        },
+        { id: "rme_riwayat" }
+      ]
+    },
+    {
+      id: "penunjang_farmasi",
+      branchDomId: "br-penunjang",
+      children: [
+        { id: "unit_lab" },
+        { id: "unit_radiologi" },
+        { id: "farmasi_resep" },
+        { id: "farmasi_stok" }
+      ]
+    },
+    {
+      id: "kasir_bridging",
+      branchDomId: "br-kasir",
+      children: [{ id: "kasir_billing" }, { id: "bridging_bpjs" }, { id: "bridging_satusehat" }]
+    },
+    {
+      id: "laporan",
+      branchDomId: "br-laporan",
+      children: [{ id: "laporan_lainnya" }]
+    }
+  ];
+
+  function renderNodeCard(nodeId, variant) {
+    const m = MODULES[nodeId];
+    if (!m) return "";
+    const isRoot = variant === "root";
+    const isBranch = variant === "branch";
+    const roleMatch = state.activeRole === "all" || m.roles.includes(state.activeRole);
+    const searchMatch = isNodeMatchedBySearch(m, state.searchQuery);
+    const dimClass = (!roleMatch || (state.searchQuery && !searchMatch)) ? "is-dimmed" : "";
+    const hiClass = state.searchQuery && searchMatch ? "is-highlighted" : "";
+    const selClass = state.activeNodeId === nodeId ? "is-selected" : "";
+    const roleBadgeHtml =
+      state.activeRole !== "all" && roleMatch
+        ? `<span class="node-role-badge">${state.activeRole}</span>`
+        : "";
+
+    return `
+      <button type="button" data-node="${m.id}" data-domain="${m.domain}"
+        class="node-card ${isRoot ? "node-card--root" : ""} ${isBranch ? "node-card--branch" : ""} ${selClass} ${dimClass} ${hiClass}">
+        <div class="node-top">
+          <span class="node-tag">${m.badge}</span>
+          ${roleBadgeHtml}
+        </div>
+        <div class="node-title">${m.short}</div>
+        <div class="node-desc">${m.title.split("—")[1]?.trim() || m.summary.slice(0, 56)}</div>
+        <div class="node-footer">
+          <span class="mono" style="font-size:0.65rem;opacity:0.85;">${m.route.replace("/simklinik", "")}</span>
+          <span>Detail &rarr;</span>
+        </div>
+      </button>`;
+  }
+
+  function renderNestedList(items, listClass) {
+    return items
+      .map((item) => {
+        const hasKids = Array.isArray(item.children) && item.children.length > 0;
+        const toggleBtn = hasKids
+          ? `<button type="button" class="branch-toggle-btn" data-toggle="${item.branchDomId}" title="Buka/Tutup sub-menu" aria-label="Buka atau tutup cabang">−</button>`
+          : "";
+        const subHtml = hasKids
+          ? `<ul id="${item.branchDomId}" class="nested-sublist">${renderNestedList(item.children, "nested-sublist")}</ul>`
+          : "";
+        return `
+          <li>
+            <div style="display:flex;flex-direction:column;align-items:center;">
+              ${renderNodeCard(item.id, "leaf")}
+              ${toggleBtn}
+            </div>
+            ${subHtml}
+          </li>`;
+      })
+      .join("");
+  }
+
+  function renderTree() {
+    const branchesHtml = TREE_BRANCHES.map(
+      (br) => `
+      <li class="branch-col">
+        <div style="width:100%;display:flex;flex-direction:column;align-items:center;">
+          ${renderNodeCard(br.id, "branch")}
+          <button type="button" class="branch-toggle-btn" data-toggle="${br.branchDomId}" title="Buka/Tutup cabang ${br.id}" aria-label="Toggle cabang">−</button>
+        </div>
+        <ul id="${br.branchDomId}" class="branch-sublist">
+          ${renderNestedList(br.children, "branch-sublist")}
+        </ul>
+      </li>`
+    ).join("");
+
+    el.treeViewRoot.innerHTML = `
+      <svg id="dataFlowSvg" class="data-flow-svg" aria-hidden="true">
+        <defs>
+          <marker id="arrowFlow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#1d4ed8"></polygon>
+          </marker>
+        </defs>
+      </svg>
+      <div class="tree-root-wrap">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          ${renderNodeCard("login", "root")}
+          <button type="button" class="branch-toggle-btn" data-toggle="br-root" title="Buka/Tutup semua cabang utama" aria-label="Toggle semua cabang">−</button>
+        </div>
+        <ul id="br-root" class="tree-branches">
+          ${branchesHtml}
+        </ul>
+      </div>`;
+
+    attachTreeListeners();
+    requestAnimationFrame(() => {
+      drawCrossBranchFlows();
+      updateMinimap();
+    });
+  }
+
+  function drawCrossBranchFlows() {
+    const svg = document.getElementById("dataFlowSvg");
+    if (!svg) return;
+    // Keep defs
+    const defs = svg.querySelector("defs")?.outerHTML || "";
+    if (!state.showDataFlows || state.viewMode !== "tree") {
+      svg.innerHTML = defs;
+      return;
+    }
+
+    const stageRect = el.canvasStage.getBoundingClientRect();
+    const s = state.scale || 1;
+    let pathsHtml = defs;
+
+    CROSS_FLOWS.forEach((edge, idx) => {
+      const fromEl = el.treeViewRoot.querySelector(`.node-card[data-node="${edge.from}"]`);
+      const toEl = el.treeViewRoot.querySelector(`.node-card[data-node="${edge.to}"]`);
+      if (!fromEl || !toEl || fromEl.offsetParent === null || toEl.offsetParent === null) return;
+
+      const r1 = fromEl.getBoundingClientRect();
+      const r2 = toEl.getBoundingClientRect();
+
+      const x1 = (r1.right - stageRect.left) / s;
+      const y1 = (r1.top + r1.height / 2 - stageRect.top) / s;
+      const x2 = (r2.left - stageRect.left) / s;
+      const y2 = (r2.top + r2.height / 2 - stageRect.top) / s;
+
+      const dx = Math.abs(x2 - x1);
+      const curveOffset = Math.max(45, dx * 0.35);
+      const cx1 = x1 + (x2 >= x1 ? curveOffset : -curveOffset);
+      const cx2 = x2 - (x2 >= x1 ? curveOffset : -curveOffset);
+      const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${cx1.toFixed(1)} ${(y1 - 18).toFixed(1)}, ${cx2.toFixed(1)} ${(y2 - 18).toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+
+      const isRel = state.activeNodeId && (edge.from === state.activeNodeId || edge.to === state.activeNodeId);
+      const isDim = state.activeNodeId && !isRel;
+      const midX = (x1 + x2) / 2;
+      const midY = (y1 + y2) / 2 - 12;
+
+      pathsHtml += `
+        <path d="${d}" class="flow-path ${isRel ? "is-active" : ""} ${isDim ? "is-dimmed" : ""}" marker-end="url(#arrowFlow)"></path>
+        <text x="${midX.toFixed(1)}" y="${midY.toFixed(1)}" text-anchor="middle" class="flow-path-label ${isRel ? "is-visible" : ""}">${edge.label}</text>`;
+    });
+
+    svg.innerHTML = pathsHtml;
+  }
+
+  /* Mode 2: Swimlane End-to-End Flowchart */
+  function renderFlowchart() {
+    const scenario = SIM_SCENARIOS[state.simScenarioKey];
+    const currentSimStep = state.simActive ? scenario.steps[state.simStepIdx] : null;
+    const visitedSet = new Set(
+      state.simActive ? scenario.steps.slice(0, state.simStepIdx).map((s) => s.node) : []
+    );
+
+    const rowsHtml = SWIMLANE_LANES.map((lane, laneIdx) => {
+      let cellsHtml = "";
+      for (let c = 0; c < 9; c++) {
+        const node = SWIMLANE_NODES.find((n) => n.lane === laneIdx && n.col === c);
+        if (!node) {
+          cellsHtml += `<div class="fc-cell"></div>`;
+          continue;
+        }
+        let cls = "fc-node";
+        if (node.type === "terminal") cls += " fc-node--terminal";
+        if (node.type === "terminal-end") cls += " fc-node--terminal is-end";
+        if (node.type === "decision") cls += " fc-node--decision";
+
+        if (state.simActive) {
+          if (currentSimStep && currentSimStep.node === node.id) cls += " is-sim-current";
+          else if (visitedSet.has(node.id)) cls += " is-sim-visited";
+          else cls += " is-sim-muted";
+        }
+
+        cellsHtml += `
+          <div class="fc-cell">
+            <button type="button" class="${cls}" data-fc-node="${node.id}" data-module-id="${node.moduleId}">
+              ${node.step ? `<div class="fc-step-num">LANGKAH ${node.step}</div>` : ""}
+              <div class="fc-title">${node.title}</div>
+              <div class="fc-sub">${node.sub}</div>
+            </button>
+          </div>`;
+      }
+      return `
+        <div class="swimlane-row">
+          <div class="swimlane-label">
+            ${lane.title}
+            <span>${lane.sub}</span>
+          </div>
+          ${cellsHtml}
+        </div>`;
+    }).join("");
+
+    el.flowchartViewRoot.innerHTML = `
+      <div class="flowchart-wrap">
+        <div class="flowchart-controls-bar">
+          <div>
+            <div style="font-size:0.95rem;font-weight:700;color:var(--ink-primary);">Flowchart Proses Pasien End-to-End (Swimlane Lintas Unit)</div>
+            <div style="font-size:0.76rem;color:var(--ink-muted);">Klik kotak mana saja untuk membuka UI & spesifikasi modul terkait, atau jalankan simulasi alur pasien.</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            <select id="simScenarioSelect" class="mk-input" style="width:auto;min-width:250px;">
+              <option value="umum_lab" ${state.simScenarioKey === "umum_lab" ? "selected" : ""}>${SIM_SCENARIOS.umum_lab.name}</option>
+              <option value="bpjs_langsung" ${state.simScenarioKey === "bpjs_langsung" ? "selected" : ""}>${SIM_SCENARIOS.bpjs_langsung.name}</option>
+            </select>
+            <button type="button" id="btnToggleSim" class="btn ${state.simActive ? "btn-clinical" : "btn-primary"}">
+              ${state.simActive ? "Hentikan Simulasi" : "Jalankan Simulasi Pasien"}
+            </button>
+          </div>
+        </div>
+
+        <div class="sim-banner ${state.simActive ? "is-active" : ""}" id="simBanner">
+          <div>
+            <div class="mono" style="font-size:0.72rem;font-weight:700;color:var(--accent-primary);">
+              SIMULASI LANGKAH ${state.simStepIdx + 1} / ${scenario.steps.length}
+            </div>
+            <div style="font-size:0.84rem;font-weight:600;color:var(--ink-primary);margin-top:2px;">
+              ${currentSimStep ? currentSimStep.note : ""}
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button type="button" id="btnSimPrev" class="btn" ${state.simStepIdx === 0 ? "disabled" : ""}>&larr; Mundur</button>
+            <button type="button" id="btnSimNext" class="btn btn-primary">${state.simStepIdx >= scenario.steps.length - 1 ? "Ulangi" : "Lanjut &rarr;"}</button>
+          </div>
+        </div>
+
+        <div class="swimlane-board" id="swimlaneBoard">
+          <svg id="fcSvgLayer" class="fc-svg-layer" aria-hidden="true">
+            <defs>
+              <marker id="fcArrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1d4ed8"></polygon></marker>
+              <marker id="fcArrowYes" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#047857"></polygon></marker>
+              <marker id="fcArrowNo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b45309"></polygon></marker>
+            </defs>
+          </svg>
+          ${rowsHtml}
+        </div>
+      </div>`;
+
+    attachFlowchartListeners();
+    requestAnimationFrame(() => {
+      drawSwimlaneEdges();
+      updateMinimap();
+    });
+  }
+
+  function drawSwimlaneEdges() {
+    const svg = document.getElementById("fcSvgLayer");
+    const board = document.getElementById("swimlaneBoard");
+    if (!svg || !board) return;
+    const defs = svg.querySelector("defs")?.outerHTML || "";
+    const bRect = board.getBoundingClientRect();
+    const s = state.scale || 1;
+    let out = defs;
+
+    SWIMLANE_EDGES.forEach((edge) => {
+      const n1 = board.querySelector(`[data-fc-node="${edge.from}"]`);
+      const n2 = board.querySelector(`[data-fc-node="${edge.to}"]`);
+      if (!n1 || !n2) return;
+      const r1 = n1.getBoundingClientRect();
+      const r2 = n2.getBoundingClientRect();
+
+      const c1x = (r1.left + r1.width / 2 - bRect.left) / s;
+      const c1y = (r1.top + r1.height / 2 - bRect.top) / s;
+      const c2x = (r2.left + r2.width / 2 - bRect.left) / s;
+      const c2y = (r2.top + r2.height / 2 - bRect.top) / s;
+
+      let x1 = c1x, y1 = c1y, x2 = c2x, y2 = c2y;
+      if (Math.abs(c2x - c1x) > Math.abs(c2y - c1y)) {
+        x1 = c2x > c1x ? (r1.right - bRect.left) / s : (r1.left - bRect.left) / s;
+        x2 = c2x > c1x ? (r2.left - bRect.left) / s : (r2.right - bRect.left) / s;
+      } else {
+        y1 = c2y > c1y ? (r1.bottom - bRect.top) / s : (r1.top - bRect.top) / s;
+        y2 = c2y > c1y ? (r2.top - bRect.top) / s : (r2.bottom - bRect.top) / s;
+      }
+
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${mx.toFixed(1)} ${y1.toFixed(1)}, ${mx.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      let stroke = "#1d4ed8";
+      let marker = "url(#fcArrow)";
+      if (edge.kind === "yes") { stroke = "#047857"; marker = "url(#fcArrowYes)"; }
+      if (edge.kind === "no") { stroke = "#b45309"; marker = "url(#fcArrowNo)"; }
+
+      out += `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="2" marker-end="${marker}" opacity="0.82"></path>`;
+      if (edge.label) {
+        out += `<text x="${mx.toFixed(1)}" y="${(my - 5).toFixed(1)}" text-anchor="middle" font-family="var(--font-sans)" font-size="10.5" font-weight="700" fill="${stroke}" paint-order="stroke" stroke="#ffffff" stroke-width="4">${edge.label}</text>`;
+      }
+    });
+
+    svg.innerHTML = out;
+  }
+
+  function attachFlowchartListeners() {
+    document.getElementById("simScenarioSelect")?.addEventListener("change", (e) => {
+      state.simScenarioKey = e.target.value;
+      state.simStepIdx = 0;
+      renderFlowchart();
+    });
+    document.getElementById("btnToggleSim")?.addEventListener("click", () => {
+      state.simActive = !state.simActive;
+      state.simStepIdx = 0;
+      renderFlowchart();
+    });
+    document.getElementById("btnSimPrev")?.addEventListener("click", () => {
+      if (state.simStepIdx > 0) {
+        state.simStepIdx--;
+        renderFlowchart();
+      }
+    });
+    document.getElementById("btnSimNext")?.addEventListener("click", () => {
+      const total = SIM_SCENARIOS[state.simScenarioKey].steps.length;
+      state.simStepIdx = state.simStepIdx >= total - 1 ? 0 : state.simStepIdx + 1;
+      renderFlowchart();
+    });
+    el.flowchartViewRoot.querySelectorAll("[data-module-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (state.didDrag) return;
+        openInspector(btn.getAttribute("data-module-id"));
+      });
+    });
+  }
+
+  /* Mobile Compact Outline View */
+  function renderOutlineView() {
+    const groups = [
+      { title: "Gerbang Utama", ids: ["login"] },
+      { title: "Master Data", ids: ["master_data", "poli", "dokter", "karyawan", "master_obat", "master_tindakan", "master_penjamin"] },
+      { title: "Pendaftaran & Antrean", ids: ["pendaftaran", "pasien", "antrean_tv"] },
+      { title: "Pelayanan Klinis (RME)", ids: ["pelayanan", "pelayanan_poli", "pelayanan_dokter", "dokter_soap", "dokter_diagnosa", "dokter_tindakan", "dokter_resep", "dokter_penunjang", "rme_riwayat"] },
+      { title: "Penunjang & Farmasi", ids: ["penunjang_farmasi", "unit_lab", "unit_radiologi", "farmasi_resep", "farmasi_stok"] },
+      { title: "Kasir & Bridging Nasional", ids: ["kasir_bridging", "kasir_billing", "bridging_bpjs", "bridging_satusehat"] },
+      { title: "Laporan & Analitik", ids: ["laporan", "laporan_lainnya"] }
+    ];
+
+    el.outlineViewRoot.innerHTML = groups
+      .map((g) => {
+        const cards = g.ids.map((id) => renderNodeCard(id, "leaf")).join("");
+        return `
+          <section class="outline-group">
+            <h3 class="outline-group-title">${g.title} <span class="node-tag tabular">${g.ids.length}</span></h3>
+            <div class="outline-list">${cards}</div>
+          </section>`;
+      })
+      .join("");
+
+    el.outlineViewRoot.querySelectorAll(".node-card[data-node]").forEach((btn) => {
+      btn.addEventListener("click", () => openInspector(btn.getAttribute("data-node")));
+    });
+  }
+
+  /* Tree Event Listeners */
+  function attachTreeListeners() {
+    el.treeViewRoot.querySelectorAll(".node-card[data-node]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (state.didDrag) return;
+        openInspector(btn.getAttribute("data-node"));
+      });
+      btn.addEventListener("mouseenter", () => {
+        if (!state.activeNodeId) {
+          highlightHoveredEdges(btn.getAttribute("data-node"));
+        }
+      });
+      btn.addEventListener("mouseleave", () => {
+        if (!state.activeNodeId) {
+          highlightHoveredEdges(null);
+        }
+      });
+    });
+
+    el.treeViewRoot.querySelectorAll(".branch-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const targetId = btn.getAttribute("data-toggle");
+        const ul = document.getElementById(targetId);
+        if (!ul) return;
+        const hidden = ul.classList.toggle("is-collapsed");
+        btn.textContent = hidden ? "+" : "−";
+        requestAnimationFrame(() => {
+          drawCrossBranchFlows();
+          updateMinimap();
+        });
+      });
+    });
+  }
+
+  function highlightHoveredEdges(nodeId) {
+    const svg = document.getElementById("dataFlowSvg");
+    if (!svg) return;
+    const paths = svg.querySelectorAll(".flow-path");
+    const labels = svg.querySelectorAll(".flow-path-label");
+    CROSS_FLOWS.forEach((edge, i) => {
+      const p = paths[i];
+      const lbl = labels[i];
+      if (!p || !lbl) return;
+      if (!nodeId) {
+        p.classList.remove("is-active", "is-dimmed");
+        lbl.classList.remove("is-visible");
+      } else {
+        const rel = edge.from === nodeId || edge.to === nodeId;
+        p.classList.toggle("is-active", rel);
+        p.classList.toggle("is-dimmed", !rel);
+        lbl.classList.toggle("is-visible", rel);
+      }
+    });
+  }
+
+  /* Search Logic */
+  function isNodeMatchedBySearch(m, q) {
+    if (!q) return true;
+    const needle = q.toLowerCase();
+    const hay = [
+      m.short,
+      m.title,
+      m.route,
+      m.summary,
+      m.roles.join(" "),
+      m.fr.join(" "),
+      m.vr.join(" "),
+      m.integration.join(" "),
+      m.api.endpoint,
+      m.api.dbTables.join(" "),
+      m.steps.map((s) => `${s.step} ${s.role} ${s.action} ${s.response}`).join(" ")
+    ]
+      .join(" ")
+      .toLowerCase();
+    return hay.includes(needle);
+  }
+
+  function updateSearch() {
+    const q = el.searchInput.value.trim();
+    state.searchQuery = q;
+    el.searchClear.classList.toggle("is-visible", q.length > 0);
+    el.searchKbd.style.display = q.length > 0 ? "none" : "inline-block";
+
+    if (q.length > 0) {
+      // Expand all branches so results are visible
+      document.querySelectorAll(".is-collapsed").forEach((u) => u.classList.remove("is-collapsed"));
+      document.querySelectorAll(".branch-toggle-btn").forEach((b) => (b.textContent = "−"));
+    }
+
+    const matches = Object.values(MODULES).filter((m) => isNodeMatchedBySearch(m, q));
+    if (q.length > 0) {
+      el.searchResultsPop.innerHTML =
+        matches.length > 0
+          ? matches
+              .slice(0, 10)
+              .map(
+                (m) => `
+              <button type="button" class="search-result-item" data-jump="${m.id}">
+                <span class="search-result-title">${m.title}</span>
+                <span class="search-result-meta">${m.route} · Role: ${m.roles.join(", ")}</span>
+              </button>`
+              )
+              .join("")
+          : `<div style="padding:10px;font-size:0.78rem;color:var(--ink-muted);">Tidak ada modul atau spesifikasi yang cocok dengan "${q}".</div>`;
+      el.searchResultsPop.classList.add("is-open");
+
+      el.searchResultsPop.querySelectorAll("[data-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          el.searchResultsPop.classList.remove("is-open");
+          openInspector(btn.getAttribute("data-jump"));
+        });
+      });
+    } else {
+      el.searchResultsPop.classList.remove("is-open");
+    }
+
+    renderActiveView();
+  }
+
+  /* Role Lens Bar */
+  function renderRoleLens() {
+    el.roleLensBar.innerHTML =
+      `<span class="toolbar-label">Filter Role (RBAC):</span>` +
+      ROLES.map(
+        (r) => `
+        <button type="button" class="role-pill ${state.activeRole === r.id ? "is-active" : ""}" data-role="${r.id}">
+          ${r.label}
+        </button>`
+      ).join("");
+
+    el.roleLensBar.querySelectorAll("[data-role]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeRole = btn.getAttribute("data-role");
+        renderRoleLens();
+        renderActiveView();
+      });
+    });
+  }
+
+  /* Pan, Zoom & Minimap */
+  function applyStageTransform() {
+    el.canvasStage.style.transform = `translate3d(${state.panX}px, ${state.panY}px, 0) scale(${state.scale})`;
+    el.zoomLabel.textContent = `${Math.round(state.scale * 100)}%`;
+    updateMinimap();
+  }
+
+  function fitToViewport() {
+    const vp = el.canvasViewport.getBoundingClientRect();
+    const contentW = el.canvasStage.scrollWidth || 1680;
+    const contentH = el.canvasStage.scrollHeight || 920;
+    const scaleX = (vp.width - 48) / contentW;
+    const scaleY = (vp.height - 80) / contentH;
+    state.scale = Math.min(1.05, Math.max(0.45, Math.min(scaleX, scaleY)));
+    state.panX = Math.max(16, (vp.width - contentW * state.scale) / 2);
+    state.panY = 8;
+    applyStageTransform();
+  }
+
+  function updateMinimap() {
+    if (!el.minimapDots || !el.minimapRect) return;
+    const vp = el.canvasViewport.getBoundingClientRect();
+    const stageW = Math.max(el.canvasStage.scrollWidth, 1200);
+    const stageH = Math.max(el.canvasStage.scrollHeight, 700);
+    const mmW = 168;
+    const mmH = 104;
+    const ratio = Math.min(mmW / stageW, mmH / stageH);
+
+    // Draw tiny rectangles for visible nodes
+    const nodes = el.canvasStage.querySelectorAll(".node-card, .fc-node");
+    const sRect = el.canvasStage.getBoundingClientRect();
+    let rects = "";
+    nodes.forEach((n) => {
+      if (n.offsetParent === null) return;
+      const r = n.getBoundingClientRect();
+      const nx = ((r.left - sRect.left) / state.scale) * ratio;
+      const ny = ((r.top - sRect.top) / state.scale) * ratio;
+      const nw = Math.max(4, (r.width / state.scale) * ratio);
+      const nh = Math.max(3, (r.height / state.scale) * ratio);
+      const isSel = n.getAttribute("data-node") === state.activeNodeId;
+      rects += `<rect x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" width="${nw.toFixed(1)}" height="${nh.toFixed(1)}" rx="1.5" fill="${isSel ? "#b45309" : "#93c5fd"}"></rect>`;
+    });
+    el.minimapDots.innerHTML = rects;
+
+    // Viewport rectangle
+    const vx = (-state.panX / state.scale) * ratio;
+    const vy = (-state.panY / state.scale) * ratio;
+    const vw = (vp.width / state.scale) * ratio;
+    const vh = (vp.height / state.scale) * ratio;
+    el.minimapRect.style.transform = `translate3d(${Math.max(0, vx)}px, ${Math.max(0, vy)}px, 0)`;
+    el.minimapRect.style.width = `${Math.min(mmW, Math.max(18, vw))}px`;
+    el.minimapRect.style.height = `${Math.min(mmH, Math.max(14, vh))}px`;
+  }
+
+  function setupPanZoom() {
+    el.canvasViewport.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button, input, select, .minimap-box, .hud-legend")) return;
+      state.isPanning = true;
+      state.didDrag = false;
+      state.panStartX = e.clientX - state.panX;
+      state.panStartY = e.clientY - state.panY;
+      el.canvasViewport.classList.add("is-panning");
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!state.isPanning) return;
+      const nx = e.clientX - state.panStartX;
+      const ny = e.clientY - state.panStartY;
+      if (Math.abs(nx - state.panX) > 4 || Math.abs(ny - state.panY) > 4) {
+        state.didDrag = true;
+      }
+      state.panX = nx;
+      state.panY = ny;
+      applyStageTransform();
+    });
+
+    window.addEventListener("pointerup", () => {
+      if (state.isPanning) {
+        state.isPanning = false;
+        el.canvasViewport.classList.remove("is-panning");
+        setTimeout(() => {
+          state.didDrag = false;
+        }, 40);
+      }
+    });
+
+    el.canvasViewport.addEventListener(
+      "wheel",
+      (e) => {
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+          const delta = e.deltaY < 0 ? 0.08 : -0.08;
+          state.scale = Math.min(1.4, Math.max(0.45, Number((state.scale + delta).toFixed(2))));
+          applyStageTransform();
+        } else {
+          state.panX -= e.deltaX * 0.6;
+          state.panY -= e.deltaY * 0.6;
+          applyStageTransform();
+        }
+      },
+      { passive: false }
+    );
+
+    document.getElementById("btnZoomIn").addEventListener("click", () => {
+      state.scale = Math.min(1.4, Number((state.scale + 0.1).toFixed(2)));
+      applyStageTransform();
+    });
+    document.getElementById("btnZoomOut").addEventListener("click", () => {
+      state.scale = Math.max(0.45, Number((state.scale - 0.1).toFixed(2)));
+      applyStageTransform();
+    });
+    document.getElementById("btnZoomReset").addEventListener("click", () => {
+      state.scale = 1;
+      state.panX = 32;
+      state.panY = 16;
+      applyStageTransform();
+    });
+    document.getElementById("btnFitCanvas").addEventListener("click", fitToViewport);
+
+    el.minimapBox.addEventListener("click", (e) => {
+      const rect = el.minimapBox.getBoundingClientRect();
+      const stageW = Math.max(el.canvasStage.scrollWidth, 1200);
+      const stageH = Math.max(el.canvasStage.scrollHeight, 700);
+      const ratio = Math.min(168 / stageW, 104 / stageH);
+      const clickX = (e.clientX - rect.left) / ratio;
+      const clickY = (e.clientY - rect.top) / ratio;
+      const vp = el.canvasViewport.getBoundingClientRect();
+      state.panX = vp.width / 2 - clickX * state.scale;
+      state.panY = vp.height / 2 - clickY * state.scale;
+      applyStageTransform();
+    });
+  }
+
+  /* Inspector Drawer */
+  function openInspector(nodeId, preserveTab) {
+    const m = MODULES[nodeId];
+    if (!m) return;
+    state.activeNodeId = nodeId;
+    state.activeHotspot = 1;
+
+    el.drawerBadge.textContent = m.badge;
+    el.drawerBreadcrumb.textContent = m.path;
+    el.drawerTitle.textContent = m.title;
+    el.drawerSummary.textContent = m.summary;
+    el.mockupRoute.textContent = m.route;
+    el.mockupRoleBadge.textContent = `Role: ${m.roles.join(", ")}`;
+
+    const idx = FLOW_ORDER.indexOf(nodeId);
+    el.drawerCounter.textContent = `${idx + 1} / ${FLOW_ORDER.length}`;
+    const prevId = FLOW_ORDER[(idx - 1 + FLOW_ORDER.length) % FLOW_ORDER.length];
+    const nextId = FLOW_ORDER[(idx + 1) % FLOW_ORDER.length];
+    el.btnPrevNode.setAttribute("data-target", prevId);
+    el.btnNextNode.setAttribute("data-target", nextId);
+    el.btnNextNodeLabel.textContent = `Lanjut ke ${MODULES[nextId].short}`;
+
+    renderHotspot(1);
+
+    el.stepsContainer.innerHTML = m.steps
+      .map(
+        (s) => `
+        <div class="step-card">
+          <div class="step-head">
+            <strong style="font-size:0.84rem;color:var(--accent-primary);">${s.step}</strong>
+            <span class="node-tag">${s.role}</span>
+          </div>
+          <div style="font-size:0.81rem;color:var(--ink-primary);">${s.action}</div>
+          <div class="step-resp"><strong>Respon Sistem:</strong> ${s.response}</div>
+        </div>`
+      )
+      .join("");
+
+    el.frList.innerHTML = m.fr.map((f) => `<li>${f}</li>`).join("");
+    el.vrList.innerHTML = m.vr.map((v) => `<li>${v}</li>`).join("");
+    el.rbacList.innerHTML = m.rbac
+      .map(
+        (r) => `
+        <div class="mk-box" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="font-size:0.78rem;">${r.role}</strong>
+          <span style="font-size:0.75rem;color:var(--ink-secondary);">${r.access}</span>
+        </div>`
+      )
+      .join("");
+    el.intList.innerHTML = m.integration.map((i) => `<li>${i}</li>`).join("");
+
+    el.apiMethodEndpoint.textContent = `${m.api.method} ${m.api.endpoint}`;
+    el.apiTables.innerHTML = m.api.dbTables.map((t) => `<span class="state-pill">${t}</span>`).join("");
+    el.apiStateFlow.innerHTML = m.api.stateFlow
+      .map((st, i) => `${i > 0 ? '<span style="color:var(--ink-muted);">&rarr;</span>' : ""}<span class="state-pill">${st}</span>`)
+      .join("");
+    el.apiPayload.textContent = m.api.samplePayload;
+
+    switchInspectorTab(preserveTab ? state.activeTab : "visual");
+    el.backdrop.classList.add("is-open");
+    syncUrlHash();
+    renderActiveView();
+  }
+
+  function closeInspector() {
+    el.backdrop.classList.remove("is-open");
+    state.activeNodeId = null;
+    syncUrlHash();
+    renderActiveView();
+  }
+
+  function renderHotspot(num) {
+    const m = MODULES[state.activeNodeId];
+    if (!m) return;
+    state.activeHotspot = num;
+    const hs = m.hotspots.find((h) => h.id === num) || m.hotspots[0];
+
+    el.hsNum.textContent = hs.id;
+    el.hsTitle.textContent = hs.title;
+    el.hsDesc.textContent = hs.desc;
+    el.mockupBody.innerHTML = m.render(num);
+
+    el.mockupBody.querySelectorAll("[data-hotspot]").forEach((btn) => {
+      btn.addEventListener("click", () => renderHotspot(Number(btn.getAttribute("data-hotspot"))));
+    });
+
+    el.hsList.innerHTML = m.hotspots
+      .map(
+        (h) => `
+        <button type="button" class="hotspot-item-btn ${h.id === num ? "is-active" : ""}" data-hs-pick="${h.id}">
+          <span class="mono" style="font-weight:700;">${h.id}.</span>
+          <span>${h.title}</span>
+        </button>`
+      )
+      .join("");
+
+    el.hsList.querySelectorAll("[data-hs-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => renderHotspot(Number(btn.getAttribute("data-hs-pick"))));
+    });
+  }
+
+  function switchInspectorTab(tabName) {
+    state.activeTab = tabName;
+    document.querySelectorAll(".tab-btn[data-tab]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-tab") === tabName);
+    });
+    document.querySelectorAll(".tab-panel").forEach((panel) => {
+      panel.style.display = panel.id === `tab-${tabName}` ? "block" : "none";
+    });
+    syncUrlHash();
+  }
+
+  /* View Mode & Hash Deep-Link */
+  function setViewMode(mode) {
+    state.viewMode = mode;
+    document.querySelectorAll("[data-view-mode]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-view-mode") === mode);
+    });
+    el.treeViewRoot.style.display = mode === "tree" ? "block" : "none";
+    el.flowchartViewRoot.style.display = mode === "flowchart" ? "block" : "none";
+    el.btnToggleFlows.style.display = mode === "tree" ? "inline-flex" : "none";
+    el.btnToggleBranches.style.display = mode === "tree" ? "inline-flex" : "none";
+    renderActiveView();
+    requestAnimationFrame(fitToViewport);
+    syncUrlHash();
+  }
+
+  function renderActiveView() {
+    if (state.viewMode === "tree") renderTree();
+    else renderFlowchart();
+    renderOutlineView();
+  }
+
+  function syncUrlHash() {
+    const params = new URLSearchParams();
+    params.set("view", state.viewMode);
+    if (state.activeNodeId) {
+      params.set("node", state.activeNodeId);
+      params.set("tab", state.activeTab);
+    }
+    history.replaceState(null, "", "#" + params.toString());
+  }
+
+  function hydrateFromHash() {
+    if (!location.hash || location.hash.length < 2) return;
+    const params = new URLSearchParams(location.hash.slice(1));
+    const view = params.get("view");
+    const node = params.get("node");
+    const tab = params.get("tab") || "visual";
+    if (view === "flowchart" || view === "tree") state.viewMode = view;
+    setViewMode(state.viewMode);
+    if (node && MODULES[node]) {
+      state.activeTab = tab;
+      openInspector(node, true);
+    }
+  }
+
+  /* Export Markdown Spec */
+  function exportMarkdownSpec() {
+    const lines = [
+      "# Spesifikasi Arsitektur & Alur SIMKLINIK (Level Advance)",
+      `Total Modul: ${FLOW_ORDER.length}`,
+      ""
+    ];
+    FLOW_ORDER.forEach((id, i) => {
+      const m = MODULES[id];
+      lines.push(`## ${i + 1}. ${m.title}`);
+      lines.push(`- **Route:** \`${m.route}\``);
+      lines.push(`- **Path:** ${m.path}`);
+      lines.push(`- **Role RBAC:** ${m.roles.join(", ")}`);
+      lines.push(`- **Ringkasan:** ${m.summary}`);
+      lines.push(`- **Endpoint API:** \`${m.api.method} ${m.api.endpoint}\``);
+      lines.push(`- **Tabel DB:** ${m.api.dbTables.join(", ")}`);
+      if (m.fr.length) {
+        lines.push("- **Functional Requirements:**");
+        m.fr.forEach((f) => lines.push(`  - ${f}`));
+      }
+      if (m.vr.length) {
+        lines.push("- **Validasi Input:**");
+        m.vr.forEach((v) => lines.push(`  - ${v}`));
+      }
+      lines.push("");
+    });
+
+    const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "SIMKLINIK-Spec-Advance.md";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  /* Init */
+  function init() {
+    renderRoleLens();
+    setViewMode("tree");
+    setupPanZoom();
+
+    document.querySelectorAll("[data-view-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => setViewMode(btn.getAttribute("data-view-mode")));
+    });
+
+    el.btnToggleFlows.addEventListener("click", () => {
+      state.showDataFlows = !state.showDataFlows;
+      el.btnToggleFlows.classList.toggle("is-active", state.showDataFlows);
+      drawCrossBranchFlows();
+    });
+
+    el.btnToggleBranches.addEventListener("click", () => {
+      state.branchesCollapsed = !state.branchesCollapsed;
+      el.treeViewRoot.querySelectorAll(".branch-sublist, .nested-sublist").forEach((u) => {
+        u.classList.toggle("is-collapsed", state.branchesCollapsed);
+      });
+      el.treeViewRoot.querySelectorAll(".branch-toggle-btn").forEach((b) => {
+        if (b.getAttribute("data-toggle") !== "br-root") {
+          b.textContent = state.branchesCollapsed ? "+" : "−";
+        }
+      });
+      el.btnToggleBranches.textContent = state.branchesCollapsed ? "Buka Semua Cabang" : "Tutup Semua Cabang";
+      requestAnimationFrame(() => {
+        drawCrossBranchFlows();
+        updateMinimap();
+      });
+    });
+
+    el.btnMobileOutline.addEventListener("click", () => {
+      document.body.classList.toggle("mobile-outline-active");
+      const active = document.body.classList.contains("mobile-outline-active");
+      el.btnMobileOutline.classList.toggle("is-active", active);
+      el.btnMobileOutline.textContent = active ? "Mode Kanvas" : "Mode Daftar HP";
+    });
+
+    el.searchInput.addEventListener("input", updateSearch);
+    el.searchClear.addEventListener("click", () => {
+      el.searchInput.value = "";
+      updateSearch();
+      el.searchInput.focus();
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-box")) {
+        el.searchResultsPop.classList.remove("is-open");
+      }
+    });
+
+    document.getElementById("btnStartTour").addEventListener("click", () => openInspector("login"));
+    document.getElementById("btnExportSpec").addEventListener("click", exportMarkdownSpec);
+    document.getElementById("btnCloseDrawer").addEventListener("click", closeInspector);
+    document.getElementById("btnCloseFooter").addEventListener("click", closeInspector);
+    el.backdrop.addEventListener("click", (e) => {
+      if (e.target === el.backdrop) closeInspector();
+    });
+
+    el.btnPrevNode.addEventListener("click", () => openInspector(el.btnPrevNode.getAttribute("data-target"), true));
+    el.btnNextNode.addEventListener("click", () => openInspector(el.btnNextNode.getAttribute("data-target"), true));
+
+    document.querySelectorAll(".tab-btn[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchInspectorTab(btn.getAttribute("data-tab")));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        el.searchInput.focus();
+        el.searchInput.select();
+        return;
+      }
+      if (!el.backdrop.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeInspector();
+      else if (e.key === "ArrowLeft" && !e.target.closest("input, textarea, select")) {
+        openInspector(el.btnPrevNode.getAttribute("data-target"), true);
+      } else if (e.key === "ArrowRight" && !e.target.closest("input, textarea, select")) {
+        openInspector(el.btnNextNode.getAttribute("data-target"), true);
+      } else if (["1", "2", "3", "4"].includes(e.key) && !e.target.closest("input, textarea, select") && state.activeTab === "visual") {
+        renderHotspot(Number(e.key));
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (state.viewMode === "tree") drawCrossBranchFlows();
+      else drawSwimlaneEdges();
+      updateMinimap();
+    });
+
+    hydrateFromHash();
+  }
+
+  init();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Peta arsitektur sistem, alur data lintas unit, dan flowchart perjalanan pasien SIMKLINIK interaktif lengkap dengan spesifikasi API dan database." />
+  <title>SIMKLINIK Advance: Peta Alur &amp; Flowchart Interaktif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">Arsitektur &amp; Flowchart SIMKLINIK</h1>
+            <span class="version-pill">Level Advance · 31 Modul</span>
+          </div>
+          <p class="brand-subtitle">Peta modul, alur data lintas unit, flowchart perjalanan pasien, dan spesifikasi API/DB</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="segmented-control" role="tablist" aria-label="Mode tampilan">
+          <button type="button" class="seg-btn is-active" data-view-mode="tree" role="tab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
+            </svg>
+            Peta Modul &amp; Alur Data
+          </button>
+          <button type="button" class="seg-btn" data-view-mode="flowchart" role="tab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h6v4H4V6zm10 8h6v4h-6v-4zM10 8h4v8h2" />
+            </svg>
+            Flowchart Pasien (Swimlane)
+          </button>
+        </div>
+
+        <div class="search-box">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Cari modul, ICD-10, API, role..." aria-label="Cari modul atau spesifikasi" />
+          <span id="searchKbd" class="search-kbd">Ctrl+K</span>
+          <button id="searchClear" class="search-clear" type="button" aria-label="Hapus pencarian">&times;</button>
+          <div id="searchResultsPop" class="search-results-pop" role="listbox" aria-label="Hasil pencarian"></div>
+        </div>
+
+        <button id="btnExportSpec" type="button" class="btn" title="Unduh spesifikasi lengkap Markdown">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 12l-4-4m4 4l4-4M4 20h16" />
+          </svg>
+          Export Spec (.md)
+        </button>
+
+        <button id="btnStartTour" type="button" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5v14l11-7z" />
+          </svg>
+          Mulai Tur Alur
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar-strip">
+    <div class="toolbar-card">
+      <div id="roleLensBar" class="role-lens-group" aria-label="Filter berdasarkan role"></div>
+
+      <div class="toolbar-actions">
+        <button id="btnToggleFlows" type="button" class="toggle-chip is-active" title="Tampilkan garis alur data lintas modul">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 17l6-6 4 4 6-8" />
+          </svg>
+          Alur Data Lintas Modul
+        </button>
+
+        <button id="btnToggleBranches" type="button" class="toggle-chip">
+          Tutup Semua Cabang
+        </button>
+
+        <button id="btnMobileOutline" type="button" class="toggle-chip" style="display:inline-flex;">
+          Mode Daftar HP
+        </button>
+
+        <div class="zoom-group" aria-label="Kontrol zoom kanvas">
+          <button id="btnZoomOut" type="button" class="zoom-btn" aria-label="Perkecil zoom">&minus;</button>
+          <button id="btnZoomReset" type="button" class="zoom-readout" title="Reset 100%"><span id="zoomLabel">92%</span></button>
+          <button id="btnZoomIn" type="button" class="zoom-btn" aria-label="Perbesar zoom">+</button>
+          <button id="btnFitCanvas" type="button" class="zoom-readout" style="border-left:1px solid var(--border-subtle);margin-left:2px;">Fit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="workspace-wrap">
+    <div id="canvasViewport" class="canvas-viewport" aria-label="Kanvas diagram interaktif">
+      <div id="canvasStage" class="canvas-stage">
+        <div id="treeViewRoot"></div>
+        <div id="flowchartViewRoot" style="display:none;"></div>
+      </div>
+
+      <div class="canvas-hud-bottom">
+        <div class="hud-legend">
+          <span class="legend-swatch"><span class="swatch-bar" style="background:var(--accent-primary);"></span>Master / Auth</span>
+          <span class="legend-swatch"><span class="swatch-bar" style="background:var(--accent-pendaftaran);"></span>Pendaftaran</span>
+          <span class="legend-swatch"><span class="swatch-bar" style="background:var(--accent-clinical);"></span>Klinis (RME)</span>
+          <span class="legend-swatch"><span class="swatch-bar" style="background:var(--accent-pharmacy);"></span>Penunjang &amp; Farmasi</span>
+          <span class="legend-swatch"><span class="swatch-bar" style="background:var(--accent-billing);"></span>Kasir &amp; Bridging</span>
+          <span class="legend-swatch" style="color:var(--ink-muted);">Seret kanvas untuk geser, Ctrl+Scroll untuk zoom</span>
+        </div>
+
+        <div id="minimapBox" class="minimap-box" title="Klik untuk melompat ke area kanvas">
+          <svg id="minimapDots" class="minimap-dots" aria-hidden="true"></svg>
+          <div id="minimapRect" class="minimap-viewport-rect"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="outlineViewRoot" class="outline-view" aria-label="Daftar modul terstruktur"></div>
+  </main>
+
+  <!-- Slide-Over Detail Inspector Drawer -->
+  <div id="inspectorBackdrop" class="inspector-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <aside class="inspector-drawer">
+      <div class="drawer-header">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span id="drawerBadge" class="version-pill">MODUL</span>
+            <span id="drawerBreadcrumb" class="drawer-breadcrumb">LOGIN</span>
+          </div>
+          <h2 id="drawerTitle" class="drawer-title">Detail Modul</h2>
+        </div>
+        <button id="btnCloseDrawer" type="button" class="btn btn-icon-sq" aria-label="Tutup panel detail">&times;</button>
+      </div>
+
+      <div class="drawer-tabs-bar">
+        <div class="tab-strip" role="tablist">
+          <button type="button" class="tab-btn is-active" data-tab="visual">1. Visual &amp; Hotspot</button>
+          <button type="button" class="tab-btn" data-tab="steps">2. Alur Langkah (SOP)</button>
+          <button type="button" class="tab-btn" data-tab="req">3. Requirements &amp; RBAC</button>
+          <button type="button" class="tab-btn" data-tab="api">4. Arsitektur API, DB &amp; State</button>
+        </div>
+        <span id="drawerCounter" class="version-pill tabular">1 / 31</span>
+      </div>
+
+      <div class="drawer-body">
+        <div id="drawerSummary" class="summary-banner"></div>
+
+        <!-- Tab 1: Visual & Interactive Preview -->
+        <div id="tab-visual" class="tab-panel">
+          <div class="visual-split">
+            <div class="clinical-frame">
+              <div class="clinical-frame-bar">
+                <span id="mockupRoute" class="route-badge">/simklinik/login</span>
+                <span id="mockupRoleBadge" class="version-pill">Role</span>
+              </div>
+              <div id="mockupBody" class="clinical-frame-body"></div>
+            </div>
+
+            <div class="hotspot-panel">
+              <div class="hotspot-detail-box">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                  <span id="hsNum" class="version-pill mono">1</span>
+                  <strong id="hsTitle" style="font-size:0.86rem;">Komponen</strong>
+                </div>
+                <p id="hsDesc" style="margin:0;font-size:0.8rem;color:var(--ink-secondary);"></p>
+              </div>
+              <div class="hotspot-list" id="hsList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Steps -->
+        <div id="tab-steps" class="tab-panel" style="display:none;">
+          <div id="stepsContainer"></div>
+        </div>
+
+        <!-- Tab 3: Requirements -->
+        <div id="tab-req" class="tab-panel" style="display:none;">
+          <div class="spec-grid-2">
+            <div class="spec-card">
+              <h3>Functional Requirements (FR)</h3>
+              <ul id="frList" class="spec-list"></ul>
+            </div>
+            <div class="spec-card">
+              <h3>Aturan Validasi Input (VR)</h3>
+              <ul id="vrList" class="spec-list"></ul>
+            </div>
+            <div class="spec-card">
+              <h3>Hak Akses &amp; Role (RBAC)</h3>
+              <div id="rbacList"></div>
+            </div>
+            <div class="spec-card">
+              <h3>Integrasi &amp; Audit Trail</h3>
+              <ul id="intList" class="spec-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: API, DB & State -->
+        <div id="tab-api" class="tab-panel" style="display:none;">
+          <div class="spec-grid-2">
+            <div class="spec-card">
+              <h3>Endpoint REST API</h3>
+              <div id="apiMethodEndpoint" class="route-badge" style="display:inline-block;font-size:0.8rem;padding:8px 12px;"></div>
+              <h3 style="margin-top:16px;">Tabel Database Terkait</h3>
+              <div id="apiTables" class="state-flow-row"></div>
+            </div>
+            <div class="spec-card">
+              <h3>Transisi Status (State Machine)</h3>
+              <div id="apiStateFlow" class="state-flow-row"></div>
+              <h3 style="margin-top:16px;">Contoh Payload JSON</h3>
+              <pre id="apiPayload" class="code-block"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button id="btnPrevNode" type="button" class="btn">Sebelumnya</button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:0.74rem;color:var(--ink-muted);">Pintasan keyboard: Panah Kiri/Kanan, Angka 1 sampai 4, Esc</span>
+          <button id="btnCloseFooter" type="button" class="btn">Tutup</button>
+          <button id="btnNextNode" type="button" class="btn btn-primary"><span id="btnNextNodeLabel">Lanjut</span></button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="data-modules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
